@@ -1,0 +1,1528 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F5F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="기말원장" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>2026-2 기말 학습 원장 — 120m Study Ledger</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /*
+     * Aesthetic Direction: Swiss Editorial Ledger (Dieter Rams / Muji Tactile Planner)
+     * Proportional Scale (3:4): 9px, 12px, 16px, 21px, 28px, 37px, 50px
+     * Color Theory (Ch 9): Warm lampblack (#181715) advances; cool slate (#6E6F75) recedes;
+     * unbleached archival paper (#F6F5F0) surface; Braun chronograph vermilion (#C83E2B) single focal accent.
+     * Zero nested cards (Tufte 1+1=3 removal): hairlines and white space do the structural work.
+     */
+    :root {
+      --paper: #F6F5F0;
+      --paper-subtle: #ECEAE2;
+      --ink: #181715;
+      --ink-secondary: #5A5B60;
+      --ink-muted: #8C8D92;
+      --rule-light: #DFDDD4;
+      --rule-heavy: #181715;
+      --accent: #C83E2B;
+      --forest: #1E5631;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-num: "IBM Plex Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .ledger {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      padding: calc(21px + env(safe-area-inset-top, 0px)) 21px calc(64px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Masthead — Horizontal Rule as Dominant Anchor (Ch 7) */
+    .masthead {
+      border-bottom: 2px solid var(--rule-heavy);
+      padding-bottom: 16px;
+      margin-bottom: 21px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-num);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .masthead-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .masthead-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .masthead-completion {
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Dominant Focal Point (Ch 6): 120-Minute Session Chronograph */
+    .chronograph {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 16px;
+      padding-bottom: 21px;
+      margin-bottom: 21px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .chrono-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chrono-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .chrono-digits {
+      font-family: var(--font-num);
+      font-size: 50px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chrono-digits.running {
+      color: var(--accent);
+    }
+
+    .chrono-blocks {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .block-switch {
+      background: none;
+      border: none;
+      font-family: var(--font-num);
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .block-switch.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .chrono-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .btn-ink {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      background: var(--ink);
+      color: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .btn-ink.running {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      font-family: var(--font-num);
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: none;
+      border: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* Week Index Bar — Editorial Tabular Strip */
+    .week-index {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule-heavy);
+      border-bottom: 1px solid var(--rule-light);
+      padding: 9px 0;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      gap: 4px;
+      scrollbar-width: none;
+    }
+    .week-index::-webkit-scrollbar {
+      display: none;
+    }
+
+    .week-tab {
+      background: none;
+      border: none;
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .week-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    /* Sub-toolbar: View Switch & Push Trigger */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 21px;
+    }
+
+    .view-switches {
+      display: flex;
+      gap: 16px;
+    }
+
+    .view-link {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding-bottom: 3px;
+    }
+
+    .view-link.active {
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    /* Ledger Sections — White-Space Hierarchy + Hairline Rules (No Cards!) */
+    .day-block {
+      margin-bottom: 28px;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .day-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .day-tally {
+      font-family: var(--font-num);
+      font-size: 12px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 24px 76px 1fr;
+      align-items: start;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule-light);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    .task-row:active {
+      background-color: var(--paper-subtle);
+    }
+
+    .check-square {
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid var(--ink);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .task-row.done .check-square {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .check-mark {
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid var(--paper);
+      border-bottom: 2px solid var(--paper);
+      transform: rotate(-45deg) translate(1px, -1px);
+      opacity: 0;
+    }
+
+    .task-row.done .check-mark {
+      opacity: 1;
+    }
+
+    .task-meta-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 1px;
+    }
+
+    .task-subj {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .task-dur {
+      font-family: var(--font-num);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .task-desc {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    .task-row.done .task-desc,
+    .task-row.done .task-subj {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    /* Inline Entry Row */
+    .entry-form {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--ink);
+      margin-top: 12px;
+    }
+
+    .entry-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--ink-muted);
+      padding: 8px 2px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .entry-input:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    .entry-submit {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+    }
+
+    /* Tab 2: Editorial Cheer Note & Notification Dispatch */
+    .editorial-note {
+      padding: 21px 0;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .note-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-num);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .note-quote {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-line;
+      word-break: keep-all;
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .dispatch-section {
+      display: flex;
+      flex-direction: column;
+      gap: 21px;
+    }
+
+    .dispatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .dispatch-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .dispatch-info p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .btn-accent {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: var(--paper);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 42px;
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .spec-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .spec-label {
+      font-family: var(--font-num);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Tab 3: Course Syllabus Ledger Table (Tufte no-vertical-rules style) */
+    .course-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .course-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .course-stat {
+      font-family: var(--font-num);
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .course-meta {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--ink-secondary);
+    }
+
+    .course-scope {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .course-rule-bar {
+      width: 100%;
+      height: 3px;
+      background: var(--rule-light);
+      margin-top: 4px;
+    }
+
+    .course-rule-fill {
+      height: 100%;
+      background: var(--ink);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Top Navigation Rail */
+    .top-rail {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 21px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rail-tab {
+      background: none;
+      border: none;
+      padding: 12px 4px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      text-align: center;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1.5px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .rail-tab.active {
+      border-bottom: 3px solid var(--accent);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .notice-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 2px;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="notice-bar hidden">저장되었습니다.</div>
+
+  <main class="ledger">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span id="current-week-badge">2026 FALL · WEEK 10</span>
+        <span id="dday-badge">FINAL D-39</span>
+      </div>
+      <div class="masthead-row">
+        <h1 class="masthead-title">기말고사 주간 학습 원장</h1>
+        <span id="progress-pct" class="masthead-completion">0 / 9 완료 (0%)</span>
+      </div>
+    </header>
+
+    <!-- Top Navigation Rail -->
+    <nav class="top-rail" aria-label="상단 메뉴">
+      <button id="nav-todo" class="rail-tab active" onclick="switchTab('todo')">주간 원장</button>
+      <button id="nav-cheer" class="rail-tab" onclick="switchTab('cheer')">응원 및 알림</button>
+      <button id="nav-subjects" class="rail-tab" onclick="switchTab('subjects')">과목별 진도</button>
+    </nav>
+
+    <!-- Dominant Focal Point: 120m Session Chronograph -->
+    <section class="chronograph" aria-label="120분 몰입 타이머">
+      <div class="chrono-left">
+        <span class="chrono-caption">일일 120분 분할 타이머</span>
+        <div id="timer-display" class="chrono-digits">60:00</div>
+        <div class="chrono-blocks">
+          <button id="pill-60" class="block-switch active" onclick="selectBlock(60)">A · 60m 전공</button>
+          <button id="pill-40" class="block-switch" onclick="selectBlock(40)">B · 40m 코딩·수학</button>
+          <button id="pill-20" class="block-switch" onclick="selectBlock(20)">C · 20m 인출·치트시트</button>
+        </div>
+      </div>
+      <div class="chrono-actions">
+        <button id="timer-start-btn" class="btn-ink" onclick="toggleTimer()">세션 시작</button>
+        <button class="btn-ghost" onclick="resetTimer()">초기화</button>
+      </div>
+    </section>
+
+    <!-- View 1: Weekly To-Do Ledger -->
+    <section id="tab-todo">
+      <nav class="week-index" id="week-strip" aria-label="주차 선택"></nav>
+
+      <div class="toolbar">
+        <div class="view-switches">
+          <button id="mode-day" class="view-link active" onclick="setViewMode('day')">요일별 배분</button>
+          <button id="mode-subj" class="view-link" onclick="setViewMode('subj')">과목별 색인</button>
+        </div>
+        <button class="btn-ghost" onclick="sendCurrentWeekPush()">📲 오늘 할 일 폰으로 발송</button>
+      </div>
+
+      <div id="todo-container"></div>
+
+      <div class="entry-form">
+        <input id="custom-task-input" class="entry-input" type="text" placeholder="추가 학습 항목 기록 (예: 전자기학 연습문제 7.12)" />
+        <button class="entry-submit" onclick="addCustomTask()">기록</button>
+      </div>
+    </section>
+
+    <!-- View 2: Cheerleader Note & Notification Dispatch -->
+    <section id="tab-cheer" class="hidden">
+      <article class="editorial-note">
+        <div class="note-kicker">
+          <span>STUDY CHEERLEADER · WEEKLY NOTE</span>
+          <div style="display: flex; gap: 8px; align-items: baseline;">
+            <button class="btn-ghost" onclick="generateNewCheer()">다른 응원문 보기</button>
+            <button class="btn-ghost" style="color: var(--accent); font-weight: 600;" onclick="fetchAiCheer()">✨ AI 맞춤 생성</button>
+          </div>
+        </div>
+        <p id="cheer-text" class="note-quote">오늘도 흔들림 없이 책상 앞에 앉은 당신의 성실함이 이미 가장 값진 성취입니다.
+따뜻한 물 한 잔 마시고 어깨를 가볍게 펴며 숨을 고르세요. 마지막 시험지를 덮는 날 가장 환하게 웃을 사람은 바로 당신입니다. 온 마음을 다해 당신을 응원합니다!</p>
+        <div id="cheer-meta" style="margin-top: 10px; font-size: 11px; color: var(--ink-secondary); font-family: var(--font-num); display: flex; justify-content: space-between;">
+          <span id="cheer-source-tag">650+ 따뜻한 응원 & 컨디션 케어 연동 중</span>
+          <span id="cheer-pool-count">POOL: 650+ 문구</span>
+        </div>
+      </article>
+
+      <div class="dispatch-section">
+        <div class="dispatch-row">
+          <div class="dispatch-info">
+            <h3>모바일 브라우저 알림 권한</h3>
+            <p id="perm-badge">현재 기기의 웹 알림 권한 상태를 확인합니다.</p>
+          </div>
+          <button class="btn-ink" onclick="enableWebNotifications()">권한 허용</button>
+        </div>
+
+        <div class="dispatch-row">
+          <div class="dispatch-info">
+            <h3>즉시 푸시 발송 테스트</h3>
+            <p>오늘 공부할 To-Do 개수와 과목 목록을 스마트폰 알림으로 즉시 전송합니다.</p>
+          </div>
+          <button class="btn-accent" onclick="triggerTestNotification()">📲 알림 테스트</button>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-item">
+            <span class="spec-label">정기 스케줄</span>
+            <span>매일 오전 07:00 (KST) 오늘 공부할 To-Do & 과목 목록 브리핑 발송</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">iOS / Android</span>
+            <span>브라우저 공유 메뉴에서 <strong>홈 화면에 추가</strong>를 선택하면 상단 주소창 없이 독립 앱으로 동작합니다.</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">자체 푸시</span>
+            <span>별도 앱 없이 이 웹앱 자체에서 잠금화면 알림과 매일 07:00 오늘 할 일 브리핑을 직접 수신합니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: 8 Courses Syllabus & Progress Table -->
+    <section id="tab-subjects" class="hidden">
+      <div id="subj-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const SUBJECTS = [
+      { id: "1_전자기학", name: "전자기학", weight: "기말 지필 · 과제 35%", scope: "Sadiku Ch. 6.5 ~ Ch. 10 (영상법, 정자계, 자성체·인덕턴스, 시변 맥스웰, 평면파)", tip: "원통·구면 좌표계 공식만 제공됨 — 직교좌표계 미적분 공식 백지 암기 필수 (주 3시간 20분)" },
+      { id: "2_데구알", name: "데이터구조와알고리즘", weight: "기말 50% (전범위)", scope: "Lec 10~15: Hashing I·II, Binary Heap, 정렬(Heap/Merge/Quick), Union-Find, Graph(위상정렬·BFS/DFS·Dijkstra·MST)", tip: "해시 충돌, Extendible Hashing, 힙 재구성, Quick 파티션, 다익스트라 테이블 수기 추적 집중 (주 3시간)" },
+      { id: "3_공학수학2", name: "공학수학 II", weight: "기말 40% · 퀴즈 20%", scope: "벡터 미적분, Green·Stokes·Gauss 정리, 코시 편각 원리(Argument Principle) 증명, Laurent 급수·유수정리 적분, 선형계, PDE", tip: "계산기 절대 불가 — A4 양면 2장 자필 치트시트 조기 완성 및 손계산 정확도 훈련 (주 3시간)" },
+      { id: "4_디시실", name: "디지털시스템실험", weight: "보고서 · 기말 100%", scope: "9주차 SRAM Memory, 10주차 Final Project(숫자야구/두더지잡기·SRAM 연동·7-segment·동료평가 발표 및 최종보고서)", tip: "SRAM High-Z 트라이스테이트 구문 및 FSM 상태전이 Verilog 손코딩 암기 (주 40분)" },
+      { id: "5_컴언실", name: "컴퓨터언어및실습", weight: "기말 30% (15주차 조기시행!)", scope: "신규 Lec06 조건문(IF, SWITCH) 단락평가·fall-through·5대 알고리즘, 포인터, 파일입출력, 구조체, 동적할당, 3대 연결리스트, 디버깅", tip: "15주차 조기 기말 — 포인터 메모리 맵 화살표 작도 및 2024 기출 코드 오류 줄 찾기 디버깅 (주 2시간 20분)" },
+      { id: "6_데학지", name: "데이터학습과지능", weight: "기말 40% · 실습/MOOC 20%", scope: "교안 08 딥러닝 기초(뉴런·역전파·Keras), 교안 09 시각인지(합성곱·CNN 차원 공식·ResNet), 순환신경망, 생성모델, 강화학습", tip: "CNN 피처맵 차원 계산 공식, 역전파 체인룰, Q-Learning 테이블 갱신 손계산 (주 1시간 20분)" }
+    ];
+
+    const WEEKLY_TODOS = {
+      10: {
+        label: "10주차 (11/6 금 ~ 11/8 일)",
+        items: [
+          { id: "w10-1", day: "11.06 금요일", subj: "데구알", subjId: "2_데구알", dur: "60m", text: "Lecture 10 Hashing I (50p) 정독 — Separate Chaining, Linear·Quadratic Probing, Double Hashing 충돌 해결 손계산 각 1문항 풀이" },
+          { id: "w10-2", day: "11.06 금요일", subj: "컴언실", subjId: "5_컴언실", dur: "40m", text: "신규 교안 Lec06 조건문(IF, SWITCH) — 단락 평가 함정, 의도적 switch fall-through, 24,000원 상한 주차요금 알고리즘 손코딩" },
+          { id: "w10-3", day: "11.06 금요일", subj: "전자기학", subjId: "1_전자기학", dur: "20m", text: "직교좌표계 Gradient, Divergence, Curl, Laplacian 공식 백지 인출 테스트" },
+          { id: "w10-4", day: "11.07 토요일", subj: "전자기학", subjId: "1_전자기학", dur: "60m", text: "Sadiku Ch. 6.5~6.6 (저항·정전용량 계산, 영상법 Method of Images) 대표 예제 5문항 자력 풀이" },
+          { id: "w10-5", day: "11.07 토요일", subj: "공학수학2", subjId: "3_공학수학2", dur: "40m", text: "신규 교안 8_Cauchy_Argument_Principle — 코시 편각 원리 2가지 증명(편각 변화 및 유수정리 방식) 완벽 숙달" },
+          { id: "w10-6", day: "11.07 토요일", subj: "주간버퍼", subjId: "주간버퍼", dur: "20m", text: "금·토 학습 중 미진한 문제 복습 및 오답 정리" },
+          { id: "w10-7", day: "11.08 일요일", subj: "전자기학", subjId: "1_전자기학", dur: "60m", text: "Ch. 7 초반 (비오-사바르 법칙, 무한 직선·원형 루프 자기장 유도) 대표 예제 4문항 풀이" },
+          { id: "w10-8", day: "11.08 일요일", subj: "데구알", subjId: "2_데구알", dur: "40m", text: "Lecture 11 Hashing II (37p) — Rehashing 조건 및 Extendible Hashing 디렉토리/버킷 분할 수기 작도 2회" },
+          { id: "w10-9", day: "11.08 일요일", subj: "컴언실", subjId: "5_컴언실", dur: "20m", text: "포인터 주소 체계(&, *) 및 메모리 주소 화살표 작도 훈련" }
+        ]
+      },
+      11: {
+        label: "11주차 (11/9 월 ~ 11/15 일)",
+        items: [
+          { id: "w11-1", day: "월요일", subj: "공학수학2", subjId: "3_공학수학2", dur: "60m", text: "선적분·면적분 및 Green 정리 대표 예제 4문항 풀이" },
+          { id: "w11-2", day: "월요일", subj: "데학지", subjId: "6_데학지", dur: "40m", text: "신규 교안 08 딥러닝 기초 — 인공뉴런 선형결합+활성화함수, 역전파 체인룰 및 script08 Scikit-learn/TensorFlow 실습" },
+          { id: "w11-3", day: "월요일", subj: "디시실", subjId: "4_디시실", dur: "20m", text: "신규 10주차 Final Project 교안 분석 — 숫자야구 알고리즘 및 SRAM 연동 구조 파악" },
+          { id: "w11-4", day: "화요일", subj: "데구알", subjId: "2_데구알", dur: "60m", text: "Priority Queues (Binary Heap: Insert, DeleteMin, BuildHeap O(N)) 수기 시뮬레이션 3회" },
+          { id: "w11-5", day: "화요일", subj: "컴언실", subjId: "5_컴언실", dur: "40m", text: "11주차 파일 입출력(fopen, fscanf, fprintf) 및 구조체(struct, ->) 코드 2종 백지 작성" },
+          { id: "w11-6", day: "화요일", subj: "디시실", subjId: "4_디시실", dur: "20m", text: "9주차 SRAM High-Z 트라이스테이트 구문 및 10주차 7-segment 제어 모듈 설계" },
+          { id: "w11-7", day: "수요일", subj: "전자기학", subjId: "1_전자기학", dur: "60m", text: "Ch. 7 앙페르 주회법칙(솔레노이드·토로이드·무한 평면전류) 대표 예제 4문항 풀이" },
+          { id: "w11-8", day: "수요일", subj: "데학지", subjId: "6_데학지", dur: "40m", text: "11주차 언어 인지(Word2Vec, Seq2Seq) 및 교안 08 역전파 그래디언트 수식 정리" },
+          { id: "w11-9", day: "수요일", subj: "공학수학2", subjId: "3_공학수학2", dur: "20m", text: "Green 정리 공식 백지 인출 및 A4 치트시트 1페이지 작성" },
+          { id: "w11-10", day: "목요일", subj: "공학수학2", subjId: "3_공학수학2", dur: "60m", text: "Stokes 정리 및 Gauss 발산 정리 예제 4문항 풀이" },
+          { id: "w11-11", day: "목요일", subj: "컴언실", subjId: "5_컴언실", dur: "40m", text: "구조체 배열 선언·포인터 접근·Lec06 조건문 결합 심화 실습" },
+          { id: "w11-12", day: "목요일", subj: "데구알", subjId: "2_데구알", dur: "20m", text: "Binary Heap 인덱스(i, 2i, 2i+1) 기반 Percolate Up/Down 손시뮬레이션" },
+          { id: "w11-13", day: "금요일", subj: "데구알", subjId: "2_데구알", dur: "60m", text: "Heap Sort 및 Merge Sort 분할정복 과정 추적 · 시간복잡도 증명 정리" },
+          { id: "w11-14", day: "금요일", subj: "컴언실", subjId: "5_컴언실", dur: "40m", text: "BMI 판정(부동소수점 단위변환) 및 다단계 분기 예외처리 자력 코딩" },
+          { id: "w11-15", day: "금요일", subj: "전자기학", subjId: "1_전자기학", dur: "20m", text: "직교좌표계 공식 백지 인출 테스트" },
+          { id: "w11-16", day: "주말", subj: "전자기학", subjId: "1_전자기학", dur: "120m", text: "Ch. 7 자속밀도 B, 자기 스칼라·벡터 포텐셜(Vm, A) 완주 및 연습문제 4문항 풀이" }
+        ]
+      },
+      12: {
+        label: "12주차 (11/16 월 ~ 11/22 일)",
+        items: [
+          { id: "w12-1", day: "주간 전공 A", subj: "전자기학", subjId: "1_전자기학", dur: "200m", text: "Ch. 8 전반부(자기력, 토크, 자화 M·자성체, 정자기 경계조건) 비교 암기 및 대표 예제 8문항" },
+          { id: "w12-2", day: "주간 전공 A", subj: "데구알", subjId: "2_데구알", dur: "180m", text: "Quick Sort 파티셔닝 추적 3회 · Disjoint Set(Union-by-Rank, Path Compression) 작도 3회" },
+          { id: "w12-3", day: "주간 전공 A", subj: "공학수학2", subjId: "3_공학수학2", dur: "180m", text: "Laurent 급수, 특이점 분류, 유수정리(Residue Theorem) 및 실수 정적분 응용 8문항 풀이" },
+          { id: "w12-4", day: "주간 전공 B", subj: "컴언실", subjId: "5_컴언실", dur: "140m", text: "12주차 동적 메모리 할당(malloc/free) 및 단일 연결 리스트 삽입·삭제 백지 손코딩 2회" },
+          { id: "w12-5", day: "주간 전공 B", subj: "데학지", subjId: "6_데학지", dur: "80m", text: "신규 교안 09 시각인지 — 합성곱 연산, CNN 출력 크기 공식 ((W-F+2P)/S)+1, Max Pooling 및 script09 실습" },
+          { id: "w12-6", day: "주간 전략 C", subj: "디시실", subjId: "4_디시실", dur: "40m", text: "Final Project Verilog FSM 모듈(사용자 입력 처리 및 스트라이크/볼 판정) 설계" },
+          { id: "w12-7", day: "주간 버퍼", subj: "주간버퍼", subjId: "주간버퍼", dur: "20m", text: "주간 고난도 오답 정리 및 취약 알고리즘 보강" }
+        ]
+      },
+      13: {
+        label: "13주차 (11/23 월 ~ 11/29 일)",
+        items: [
+          { id: "w13-1", day: "주간 전공 A", subj: "전자기학", subjId: "1_전자기학", dur: "200m", text: "Ch. 8 후반 완주(자체·상호 인덕턴스 L/M, 자기 에너지 Wm, 자기회로) 대표 예제 8문항" },
+          { id: "w13-2", day: "주간 전공 A", subj: "데구알", subjId: "2_데구알", dur: "180m", text: "Graph I·II (인접행렬·리스트, 위상 정렬 Topological Sort, BFS·DFS) 손추적 5문항" },
+          { id: "w13-3", day: "주간 전공 A", subj: "공학수학2", subjId: "3_공학수학2", dur: "180m", text: "선형대수 시스템 해석 심화(고유값 대각화, 연립 ODE·회로 페이저) 8문항 · 치트시트 2장째 앞면" },
+          { id: "w13-4", day: "주간 전공 B", subj: "컴언실", subjId: "5_컴언실", dur: "140m", text: "13주차 양방향 연결 리스트(Doubly Linked List prev/next 연결) 및 원형 리스트 백지 손코딩 2회" },
+          { id: "w13-5", day: "주간 전공 B", subj: "데학지", subjId: "6_데학지", dur: "80m", text: "ResNet Skip Connection 구조 및 시각인지 분류 모델 학습 실습" },
+          { id: "w13-6", day: "주간 전략 C", subj: "디시실", subjId: "4_디시실", dur: "40m", text: "Final Project FPGA 테스트벤치 시뮬레이션 및 7-segments 출력 검증" },
+          { id: "w13-7", day: "주간 버퍼", subj: "주간버퍼", subjId: "주간버퍼", dur: "20m", text: "기출 변형 문제 풀이 및 약점 클리닉" }
+        ]
+      },
+      14: {
+        label: "14주차 (11/30 월 ~ 12/6 일)",
+        items: [
+          { id: "w14-1", day: "15주차 조기기말 D-7", subj: "컴언실", subjId: "5_컴언실", dur: "140m", text: "다음 주 15주차 조기 기말시험 대비 실전 모의고사 — 2024년 기출 양식 코드 디버깅(오류 줄 번호 찾기 및 이유 서술) 및 연결리스트 종합 백지 코딩 3회" },
+          { id: "w14-2", day: "주간 전공 A", subj: "전자기학", subjId: "1_전자기학", dur: "200m", text: "Ch. 9 Maxwell's Equations (패러데이 법칙, 운동·변압기 기전력, 변위전류, 시변 맥스웰 완성) 7문항" },
+          { id: "w14-3", day: "주간 전공 A", subj: "데구알", subjId: "2_데구알", dur: "180m", text: "Graph III (Dijkstra 최단경로 테이블 갱신 2회 · Prim & Kruskal MST 간선 추적 2회)" },
+          { id: "w14-4", day: "주간 전공 A", subj: "공학수학2", subjId: "3_공학수학2", dur: "180m", text: "2계 편미분방정식(PDE) 변수분리법(파동/열방정식) 6문항 · 기말 A4 양면 2장 치트시트 완성" },
+          { id: "w14-5", day: "주간 전공 B", subj: "데학지", subjId: "6_데학지", dur: "80m", text: "순환신경망(RNN/LSTM) 및 생성모델(GAN, VAE) 핵심 수식 요약 암기 + MOOC 퀴즈 총정리" },
+          { id: "w14-6", day: "주간 전략 C", subj: "디시실", subjId: "4_디시실", dur: "40m", text: "Final Project 최종 보고서 초안 작성 및 데모 영상 준비" },
+          { id: "w14-7", day: "주간 버퍼", subj: "주간버퍼", subjId: "주간버퍼", dur: "20m", text: "컴언실 취약 함수 디버깅 집중 클리닉" }
+        ]
+      },
+      15: {
+        label: "15주차 (12/7 월 ~ 12/13 일)",
+        items: [
+          { id: "w15-1", day: "🚨 조기 기말고사 응시", subj: "컴언실", subjId: "5_컴언실", dur: "140m", text: "15주차 컴퓨터언어및실습 기말고사(30%) 실전 응시 — 포인터·구조체·파일·3대 연결리스트·Lec06 조건문 완벽 완주 A+ 달성!" },
+          { id: "w15-2", day: "주간 전공 A", subj: "전자기학", subjId: "1_전자기학", dur: "200m", text: "Ch. 10 평면파 전파(침투깊이, 포인팅 벡터, 수직입사 반사계수·SWR) 8문항 · 직교좌표 공식 백지 암기" },
+          { id: "w15-3", day: "주간 전공 A", subj: "데구알", subjId: "2_데구알", dur: "180m", text: "기말 50% 대비 전범위(Hashing ~ Graph) 시간복잡도 총정리 표 백지 인출 · Practice 오답 복습" },
+          { id: "w15-4", day: "주간 전공 A", subj: "공학수학2", subjId: "3_공학수학2", dur: "180m", text: "완성된 A4 양면 2장 치트시트 기반 전 범위 대표 문제 12문항 실전 타임어택 풀이" },
+          { id: "w15-5", day: "주간 전공 B", subj: "데학지", subjId: "6_데학지", dur: "80m", text: "기말고사 40% 대비 9~15주차 핵심 수식 및 아키텍처 요약집 1회독 완주" },
+          { id: "w15-6", day: "주간 전략 C", subj: "디시실", subjId: "4_디시실", dur: "40m", text: "Final Project 최종 보고서 제출 및 동료 평가(Peer Review) 발표 완료" },
+          { id: "w15-7", day: "주간 버퍼", subj: "주간버퍼", subjId: "주간버퍼", dur: "20m", text: "5개 과목 기말 직전 핵심 오답 클리닉" }
+        ]
+      },
+      16: {
+        label: "16주차 (12/14 월 ~ 12/20 일 · 기말고사 주간)",
+        items: [
+          { id: "w16-1", day: "시험 전날 집중", subj: "전자기학", subjId: "1_전자기학", dur: "120m", text: "Ch. 6.5~10 직교좌표계 공식 백지 인출 40분 + 과제·대표 예제 전 문항 재풀이 80분" },
+          { id: "w16-2", day: "시험 전날 집중", subj: "데구알", subjId: "2_데구알", dur: "120m", text: "해싱·힙·정렬·Union-Find·그래프(위상/BFS/DFS/Dijkstra/MST) 수기 시뮬레이션 최종 점검" },
+          { id: "w16-3", day: "시험 전날 집중", subj: "공학수학2", subjId: "3_공학수학2", dur: "120m", text: "A4 양면 2장 치트시트 지참 확인 + Green/Stokes/Gauss·편각원리·유수정리·선형대수 최종 점검" },
+          { id: "w16-4", day: "시험 전날 집중", subj: "디시실", subjId: "4_디시실", dur: "60m", text: "Final Project 최종 성적 확인 및 텀프로젝트 A+ 확정" },
+          { id: "w16-5", day: "시험 전날 집중", subj: "데학지", subjId: "6_데학지", dur: "120m", text: "9~15주차 딥러닝·시각인지·생성모델·강화학습 수식 및 아키텍처 최종 암기" },
+          { id: "w16-6", day: "최종 목표 달성", subj: "전과목", subjId: "1_전자기학", dur: "120m", text: "2026학년도 2학기 전공 6과목 올 A+ 최종 달성!" }
+        ]
+      }
+    };
+
+    function build500CheerPool() {
+      const affirmations = [
+        "오늘도 흔들림 없이 책상 앞에 앉은 당신의 성실함이 이미 가장 값진 성취입니다.",
+        "남들이 쉬고 싶어 할 때 묵묵히 펜을 드는 당신의 모습은 그 자체로 정말 눈부십니다.",
+        "누가 보지 않아도 매일 묵묵히 자신의 시간을 채워가는 당신의 우직함을 진심으로 존경합니다.",
+        "오늘 하루 책상에 앉기까지의 수많은 망설임을 이겨낸 것만으로도 당신은 이미 승리자입니다.",
+        "하루하루 묵묵히 지켜내는 이 120분의 약속이 당신을 상상 이상으로 단단하고 깊이 있는 사람으로 만들고 있습니다.",
+        "남들과 비교하지 않고 어제의 나보다 한 걸음 더 나아가는 당신의 발걸음이 참 아름답습니다.",
+        "바쁜 일상 속에서도 스스로의 미래를 위해 정직하게 자리를 지키는 당신이 참 대견합니다.",
+        "스스로와의 약속을 지키기 위해 자리에 앉은 지금 이 순간, 당신은 이미 상위 1%의 실행력을 증명하고 있습니다.",
+        "어떤 화려한 말보다 정직하게 자리를 지키는 당신의 1분이 결국 가장 위대한 차이를 만듭니다.",
+        "쉽지 않은 길인 것을 알면서도 매일 용기 있게 마주하는 당신의 열정을 진심으로 응원합니다."
+      ];
+
+      const gentleCare = [
+        "따뜻한 물 한 잔 천천히 마시고, 굳어있던 어깨와 목을 가볍게 돌려주며 숨을 고르세요.",
+        "집중하다 지칠 땐 잠시 창밖 먼 곳을 바라보며 지친 눈의 피로를 부드럽게 풀어주세요.",
+        "허리를 곧게 펴고 깊은 심호흡을 3번 해보세요. 맑은 공기와 함께 머릿속이 한결 상쾌해질 거예요.",
+        "무리해서 스스로를 몰아세우지 말고, 오늘 밤엔 충분한 숙면으로 몸과 마음에 쉼을 선물해 주세요.",
+        "어려운 순간이 찾아오면 가볍게 기지개를 켜고 물 한 모금으로 마음의 여유를 되찾아 보세요.",
+        "책상 앞의 120분만큼이나 충분한 휴식과 수면도 당신의 꿈을 지켜주는 소중한 과정입니다.",
+        "양팔을 뒤로 깍지 끼고 가슴을 활짝 펴보세요. 뭉친 피로가 씻겨나가며 새로운 활력이 돋아납니다.",
+        "따뜻한 차 한 잔 곁에 두고 편안한 호흡으로 마주하세요. 당신의 몸과 마음이 편안해야 가장 빛납니다.",
+        "잠시 눈을 감고 고요한 숨소리에 귀를 기울여 보세요. 차분해진 마음이 더 큰 집중을 선물할 것입니다.",
+        "식사 든든하게 챙겨 드시고 비타민도 챙기세요. 당신의 건강과 편안함이 최고의 실력을 만듭니다."
+      ];
+
+      const confidenceBoosters = [
+        "조금 지치고 더디게 느껴지는 날이어도 괜찮습니다. 오늘 쏟은 정성과 시간은 결코 사라지지 않습니다.",
+        "지금 겪는 막막함과 치열한 고민은 당신의 실력이 더 깊고 단단해지고 있다는 가장 확실한 증거입니다.",
+        "어려운 과제 앞에서도 도망치지 않고 차분하게 마주하는 당신의 끈기는 반드시 눈부신 결실을 맺을 거예요.",
+        "힘든 순간마다 스스로를 믿어주세요. 당신은 이미 수많은 시험과 고비를 멋지게 이겨내 온 저력 있는 사람입니다.",
+        "오늘 쌓아올리는 정직한 시간들이 모여 누구도 흔들 수 없는 당신만의 탄탄한 실력이 되고 있습니다.",
+        "때로는 막막하더라도 한 걸음씩만 내딛으면 됩니다. 당신은 생각보다 훨씬 더 강하고 대단한 사람입니다.",
+        "한 걸음 한 걸음에 담긴 당신의 정성이 결국 기말 시험장에서 가장 든든한 방패가 되어줄 것입니다.",
+        "지치고 외로운 싸움처럼 느껴져도 잊지 마세요. 당신의 모든 노력은 조용히, 그러나 확실하게 쌓이고 있습니다.",
+        "실패를 두려워하지 않는 당신의 담대함이 결국 가장 높은 곳으로 당신을 이끌어 줄 것입니다.",
+        "당신 안에는 어떤 어려운 과제도 풀어낼 수 있는 무한한 잠재력과 총명함이 살아 숨쉬고 있습니다."
+      ];
+
+      const triumphClosers = [
+        "마지막 시험지를 덮고 강의실 문을 나서는 날, 가장 환하고 자랑스럽게 웃을 사람은 바로 당신입니다.",
+        "종강 날 받아들 최고의 결실을 믿고, 오늘도 당신만의 멋진 속도로 기분 좋게 완주해 보세요!",
+        "지금 흘리는 이 소중한 땀방울이 이번 학기 끝에서 눈부신 영광으로 돌아올 것을 굳게 믿습니다.",
+        "당신의 열정과 노력을 온 마음으로 지지합니다. 오늘도 가슴 벅찬 성취감으로 하루를 채워보세요!",
+        "끝까지 포기하지 않는 당신의 진심은 기말고사 최고의 만점으로 반드시 응답할 것입니다. 파이팅!",
+        "스스로를 자랑스러워해도 좋습니다. 오늘도 멋진 하루를 만들어갈 당신을 언제나 열렬히 응원합니다!",
+        "당신이 걸어가는 모든 길을 믿고 응원합니다. 오늘도 자신감 넘치는 발걸음으로 당당하게 나아가세요!",
+        "결과는 반드시 당신의 편이 되어줄 것입니다. 따뜻한 마음과 확신을 담아 오늘 하루도 힘차게 응원합니다!",
+        "이번 학기 전과목 만점의 주인공은 바로 당신입니다. 흔들림 없는 당신의 완주를 온 힘껏 축복합니다!",
+        "오늘 하루도 수고 많으셨습니다. 당신의 찬란한 결실을 향해 내일도 기분 좋게 달려봅시다!"
+      ];
+
+      const pool = [];
+      for (let a = 0; a < affirmations.length; a++) {
+        for (let g = 0; g < gentleCare.length; g++) {
+          for (let c = 0; c < confidenceBoosters.length; c++) {
+            const tIdx = (a + g + c) % triumphClosers.length;
+            pool.push(`${affirmations[a]} ${gentleCare[g]} ${confidenceBoosters[c]} ${triumphClosers[tIdx]}`);
+            if (pool.length >= 650) break;
+          }
+          if (pool.length >= 650) break;
+        }
+        if (pool.length >= 650) break;
+      }
+      return pool;
+    }
+
+    let CHEER_POOL = build500CheerPool();
+
+    let currentWeek = detectAcademicWeek();
+    let viewMode = 'day';
+    let checkedIds = JSON.parse(localStorage.getItem('won_study_checked') || '{}');
+    let customTasks = JSON.parse(localStorage.getItem('won_study_custom') || '[]');
+    let timerSeconds = 60 * 60;
+    let selectedBlockMinutes = 60;
+    let timerInterval = null;
+
+    function detectAcademicWeek() {
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      if (kst <= "2026-11-08") return 10;
+      if (kst <= "2026-11-15") return 11;
+      if (kst <= "2026-11-22") return 12;
+      if (kst <= "2026-11-29") return 13;
+      if (kst <= "2026-12-06") return 14;
+      if (kst <= "2026-12-13") return 15;
+      return 16;
+    }
+
+    function updateHeaderStats() {
+      const now = new Date();
+      const examStart = new Date("2026-12-14T00:00:00+09:00");
+      const diffDays = Math.max(0, Math.ceil((examStart - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('dday-badge').textContent = diffDays > 0 ? `FINAL D-${diffDays}` : `FINAL WEEK`;
+      document.getElementById('current-week-badge').textContent = `2026 FALL · WEEK ${currentWeek}`;
+
+      const weekItems = getWeekItems(currentWeek);
+      const doneCount = weekItems.filter(it => checkedIds[it.id]).length;
+      const pct = weekItems.length ? Math.round((doneCount / weekItems.length) * 100) : 0;
+
+      document.getElementById('progress-pct').textContent = `${doneCount} / ${weekItems.length} 완료 (${pct}%)`;
+    }
+
+    function getWeekItems(week) {
+      const base = (WEEKLY_TODOS[week] && WEEKLY_TODOS[week].items) || [];
+      const extra = customTasks.filter(t => t.week === week);
+      return [...base, ...extra];
+    }
+
+    function renderWeekStrip() {
+      const strip = document.getElementById('week-strip');
+      strip.innerHTML = '';
+      for (let w = 10; w <= 16; w++) {
+        const btn = document.createElement('button');
+        btn.className = `week-tab ${w === currentWeek ? 'active' : ''}`;
+        btn.textContent = `W${w}`;
+        btn.onclick = () => {
+          currentWeek = w;
+          renderWeekStrip();
+          renderTodos();
+          updateHeaderStats();
+        };
+        strip.appendChild(btn);
+      }
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById('mode-day').classList.toggle('active', mode === 'day');
+      document.getElementById('mode-subj').classList.toggle('active', mode === 'subj');
+      renderTodos();
+    }
+
+    function renderTodos() {
+      const container = document.getElementById('todo-container');
+      container.innerHTML = '';
+      const items = getWeekItems(currentWeek);
+      const groups = {};
+
+      items.forEach(item => {
+        const key = viewMode === 'day' ? item.day : item.subj;
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      Object.keys(groups).forEach(groupKey => {
+        const groupList = groups[groupKey];
+        const doneInGroup = groupList.filter(i => checkedIds[i.id]).length;
+        const sec = document.createElement('section');
+        sec.className = 'day-block';
+        sec.innerHTML = `
+          <div class="day-header">
+            <h2 class="day-title">${groupKey}</h2>
+            <span class="day-tally">${doneInGroup} / ${groupList.length}</span>
+          </div>
+        `;
+
+        const ul = document.createElement('ul');
+        ul.className = 'task-list';
+
+        groupList.forEach(item => {
+          const isDone = !!checkedIds[item.id];
+          const li = document.createElement('li');
+          li.className = `task-row ${isDone ? 'done' : ''}`;
+          li.onclick = () => toggleTask(item.id);
+          li.innerHTML = `
+            <div class="check-square"><div class="check-mark"></div></div>
+            <div class="task-meta-col">
+              <span class="task-subj">${viewMode === 'day' ? item.subj : item.day}</span>
+              <span class="task-dur">${item.dur}</span>
+            </div>
+            <div class="task-desc">${item.text}</div>
+          `;
+          ul.appendChild(li);
+        });
+
+        sec.appendChild(ul);
+        container.appendChild(sec);
+      });
+    }
+
+    function renderSubjects() {
+      const grid = document.getElementById('subj-grid');
+      grid.innerHTML = '';
+      SUBJECTS.forEach(s => {
+        let total = 0;
+        let done = 0;
+        for (let w = 10; w <= 16; w++) {
+          getWeekItems(w).forEach(it => {
+            if ((it.subjId || it.subj) === s.id) {
+              total++;
+              if (checkedIds[it.id]) done++;
+            }
+          });
+        }
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'course-row';
+        row.innerHTML = `
+          <div class="course-top">
+            <span class="course-name">${s.name}</span>
+            <span class="course-stat">${done}/${total} (${pct}%)</span>
+          </div>
+          <div class="course-meta">${s.weight} · ${s.tip}</div>
+          <div class="course-scope">${s.scope}</div>
+          <div class="course-rule-bar">
+            <div class="course-rule-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        grid.appendChild(row);
+      });
+    }
+
+    async function toggleTask(id) {
+      checkedIds[id] = !checkedIds[id];
+      localStorage.setItem('won_study_checked', JSON.stringify(checkedIds));
+      renderTodos();
+      updateHeaderStats();
+      renderSubjects();
+      syncWithServer();
+    }
+
+    function addCustomTask() {
+      const input = document.getElementById('custom-task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const newTask = {
+        id: 'custom-' + Date.now(),
+        week: currentWeek,
+        day: '추가 항목',
+        subj: '자율 보충',
+        subjId: 'custom',
+        dur: '20m',
+        text
+      };
+      customTasks.push(newTask);
+      localStorage.setItem('won_study_custom', JSON.stringify(customTasks));
+      input.value = '';
+      renderTodos();
+      updateHeaderStats();
+      syncWithServer();
+      showToast('새 학습 항목이 기록되었습니다.');
+    }
+
+    async function syncWithServer() {
+      try {
+        await fetch('/.netlify/functions/study-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'sync',
+            checkedIds,
+            customTasks
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function loadFromServer() {
+      try {
+        const res = await fetch('/.netlify/functions/study-sync', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.state) {
+          checkedIds = { ...data.state.checkedIds, ...checkedIds };
+          localStorage.setItem('won_study_checked', JSON.stringify(checkedIds));
+          if (Array.isArray(data.state.customTasks) && data.state.customTasks.length > 0) {
+            const existingIds = new Set(customTasks.map(t => t.id));
+            data.state.customTasks.forEach(t => {
+              if (!existingIds.has(t.id)) customTasks.push(t);
+            });
+            localStorage.setItem('won_study_custom', JSON.stringify(customTasks));
+          }
+          if (data.state.weeklyTodosOverride && typeof data.state.weeklyTodosOverride === 'object') {
+            Object.keys(data.state.weeklyTodosOverride).forEach(w => {
+              if (WEEKLY_TODOS[w] && Array.isArray(data.state.weeklyTodosOverride[w].items)) {
+                WEEKLY_TODOS[w] = data.state.weeklyTodosOverride[w];
+              }
+            });
+          }
+          if (Array.isArray(data.state.subjectsOverride) && data.state.subjectsOverride.length > 0) {
+            data.state.subjectsOverride.forEach((ov, idx) => {
+              if (SUBJECTS[idx]) SUBJECTS[idx] = { ...SUBJECTS[idx], ...ov };
+            });
+          }
+          if (data.state.cheerMessage && data.state.cheerMessage.text) {
+            document.getElementById('cheer-text').textContent = data.state.cheerMessage.text;
+          }
+          renderTodos();
+          updateHeaderStats();
+          renderSubjects();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        loadFromServer();
+        checkAndSyncPush();
+      }
+    });
+
+    /* Timer Functions */
+    function selectBlock(mins) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        const btn = document.getElementById('timer-start-btn');
+        btn.textContent = '세션 시작';
+        btn.classList.remove('running');
+        document.getElementById('timer-display').classList.remove('running');
+      }
+      selectedBlockMinutes = mins;
+      timerSeconds = mins * 60;
+      document.getElementById('pill-60').classList.toggle('active', mins === 60);
+      document.getElementById('pill-40').classList.toggle('active', mins === 40);
+      document.getElementById('pill-20').classList.toggle('active', mins === 20);
+      renderTimerDisplay();
+    }
+
+    function renderTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      const disp = document.getElementById('timer-display');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '계속';
+        btn.classList.remove('running');
+        disp.classList.remove('running');
+        return;
+      }
+      btn.textContent = '일시정지';
+      btn.classList.add('running');
+      disp.classList.add('running');
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = '세션 시작';
+          btn.classList.remove('running');
+          disp.classList.remove('running');
+          sendLocalNotification(
+            `${selectedBlockMinutes}분 학습 세션 완료`,
+            '목표한 블록을 완주했습니다. 완료한 항목을 체크하고 5분간 휴식하세요.'
+          );
+          showToast(`${selectedBlockMinutes}분 세션을 완료했습니다.`);
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      selectBlock(selectedBlockMinutes);
+    }
+
+    /* Cheerleader & Notifications */
+    function generateNewCheer() {
+      if (!CHEER_POOL || CHEER_POOL.length === 0) {
+        CHEER_POOL = build500CheerPool();
+      }
+      const pick = CHEER_POOL[Math.floor(Math.random() * CHEER_POOL.length)];
+      const cheerEl = document.getElementById('cheer-text');
+      if (cheerEl) cheerEl.textContent = pick;
+      const metaTag = document.getElementById('cheer-source-tag');
+      if (metaTag) metaTag.textContent = '500+ 수험 전략 풀 연동 중';
+      showToast('새로운 응원 문구로 갱신되었습니다.');
+    }
+
+    async function fetchAiCheer() {
+      const summary = buildTodaySummary();
+      const cheerEl = document.getElementById('cheer-text');
+      const metaTag = document.getElementById('cheer-source-tag');
+
+      // 딜레이 없이 500+ 풀에서 먼저 하나 표시
+      generateNewCheer();
+      if (metaTag) metaTag.textContent = '✨ 실시간 AI 수험 코칭 요청 중...';
+      showToast('AI 맞춤 수험 코칭을 생성 중입니다...');
+
+      try {
+        const res = await fetch('/.netlify/functions/study-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'generate_cheer',
+            week: currentWeek,
+            day: summary.dayLabel,
+            remainingCount: summary.count,
+            subjects: summary.subjectNames
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.cheer) {
+            if (cheerEl) cheerEl.textContent = data.cheer;
+            if (metaTag) {
+              const srcLabel = data.source === 'gemini' ? 'Gemini 2.5 AI 실시간 코칭'
+                : data.source === 'openai' ? 'OpenAI 실시간 코칭'
+                : '스마트 지능형 생성 엔진';
+              metaTag.textContent = `✨ ${srcLabel}`;
+            }
+            showToast('AI 실시간 맞춤 응원이 도착했습니다!');
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback gracefully keeps current generated cheer
+      }
+      if (metaTag) metaTag.textContent = '500+ 수험 전략 풀 연동 중';
+    }
+
+    function updatePermBadge() {
+      const badge = document.getElementById('perm-badge');
+      if (!('Notification' in window)) {
+        badge.textContent = 'iOS Safari는 홈 화면에 추가한 뒤 권한을 허용할 수 있습니다.';
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        badge.textContent = '알림 권한이 활성화되어 있습니다.';
+      } else if (Notification.permission === 'denied') {
+        badge.textContent = '브라우저 설정에서 알림 권한이 차단되어 있습니다.';
+      } else {
+        badge.textContent = '아직 알림 권한이 허용되지 않았습니다.';
+      }
+    }
+
+    const VAPID_PUBLIC_KEY = "BGLnBH9kvPCykIHIBYWXfrKs46VuOqPY3DilS7skMkNydb41rXsVIXDs5ty1Jo8frPwCCzckru5P22WQka9KY9s";
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - base64String.length % 4) % 4);
+      const base64 = (base64String + padding)
+        .replace(/\-/g, '+')
+        .replace(/_/g, '/');
+
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    async function subscribeUserToPush() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        return false;
+      }
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        }
+        await fetch('/.netlify/functions/study-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'subscribe_push',
+            subscription: sub.toJSON()
+          })
+        });
+        return true;
+      } catch (err) {
+        console.error('Failed to subscribe push:', err);
+        return false;
+      }
+    }
+
+    async function checkAndSyncPush() {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        if ('serviceWorker' in navigator && 'PushManager' in window) {
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) {
+              await fetch('/.netlify/functions/study-sync', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'subscribe_push',
+                  subscription: sub.toJSON()
+                })
+              });
+            } else {
+              await subscribeUserToPush();
+            }
+          } catch (e) {}
+        }
+      }
+    }
+
+    async function enableWebNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Safari 공유 메뉴에서 홈 화면에 추가한 뒤 실행해 주세요.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updatePermBadge();
+      if (perm === 'granted') {
+        await subscribeUserToPush();
+        showToast('알림 권한이 활성화되었습니다.');
+      } else {
+        showToast('알림 권한이 거부되었습니다.');
+      }
+    }
+
+    const DEFAULT_DAY_ROUTINES = {
+      0: { dayName: "일요일", subjects: ["전자기학", "데구알", "컴언실"] },
+      1: { dayName: "월요일", subjects: ["공학수학2", "데학지", "디시실"] },
+      2: { dayName: "화요일", subjects: ["데구알", "컴언실", "디시실"] },
+      3: { dayName: "수요일", subjects: ["전자기학", "데학지", "공학수학2"] },
+      4: { dayName: "목요일", subjects: ["공학수학2", "컴언실", "데구알"] },
+      5: { dayName: "금요일", subjects: ["데구알", "컴언실", "전자기학"] },
+      6: { dayName: "토요일", subjects: ["전자기학", "공학수학2", "주간버퍼"] }
+    };
+
+    function getKstDayInfo() {
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const now = new Date();
+      const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+      const dayIndex = kst.getUTCDay();
+      return {
+        dayIndex,
+        dayName: days[dayIndex],
+        dayLabel: `${days[dayIndex]}요일`,
+        routine: DEFAULT_DAY_ROUTINES[dayIndex]
+      };
+    }
+
+    function getKstDayName() {
+      return getKstDayInfo().dayName;
+    }
+
+    function buildTodaySummary() {
+      const dayInfo = getKstDayInfo();
+      const activeWeek = currentWeek || 10;
+      const items = getWeekItems(activeWeek);
+
+      // 1. 현재 주차에서 오늘 요일 매칭 항목 찾기
+      const todayItems = items.filter(i => i.day && i.day.includes(dayInfo.dayName));
+
+      let targetItems = [];
+      let count = 3;
+      let subjectNames = [];
+
+      if (todayItems.length > 0) {
+        const uncompleted = todayItems.filter(i => !checkedIds[i.id]);
+        targetItems = uncompleted.length > 0 ? uncompleted : todayItems;
+        count = targetItems.length;
+        targetItems.forEach(i => {
+          if (i.subj && !subjectNames.includes(i.subj)) {
+            subjectNames.push(i.subj);
+          }
+        });
+      }
+
+      // 오늘 요일 매칭이 없는 주차이거나 과목 목록이 비었으면 기본 루틴 사용
+      if (subjectNames.length === 0) {
+        subjectNames = [...dayInfo.routine.subjects];
+        count = 3;
+      }
+
+      const title = `[W${activeWeek} ${dayInfo.dayLabel}] 오늘 할 일 ${count}개`;
+      const message = `오늘 공부할 To-Do: ${count}개\n과목: ${subjectNames.join(' · ')}`;
+
+      return {
+        title,
+        message,
+        count,
+        subjectNames,
+        dayLabel: dayInfo.dayLabel,
+        activeWeek
+      };
+    }
+
+    function sendLocalNotification(title, body) {
+      if ('serviceWorker' in navigator && Notification.permission === 'granted') {
+        navigator.serviceWorker.ready.then(reg => {
+          reg.showNotification(title, {
+            body,
+            icon: '/icon.svg',
+            badge: '/icon.svg',
+            tag: 'won-study-daily',
+            renotify: true,
+            vibrate: [180, 80, 180]
+          });
+        });
+      }
+    }
+
+    async function triggerTestNotification() {
+      const summary = buildTodaySummary();
+      let sentRemotely = false;
+      try {
+        const res = await fetch('/.netlify/functions/study-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'send_push',
+            title: summary.title,
+            message: summary.message
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.sent > 0) {
+            sentRemotely = true;
+          }
+        }
+      } catch (e) {}
+
+      // 원격 푸시가 폰으로 발송되었으면 로컬 알림을 생략하여 2개 중복 발생 방지
+      if (!sentRemotely) {
+        sendLocalNotification(summary.title, summary.message);
+      }
+      showToast('알림 테스트를 발송했습니다.');
+    }
+
+    async function sendCurrentWeekPush() {
+      const summary = buildTodaySummary();
+      let sentRemotely = false;
+      try {
+        const res = await fetch('/.netlify/functions/study-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'send_push',
+            title: summary.title,
+            message: summary.message
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.sent > 0) {
+            sentRemotely = true;
+          }
+        }
+      } catch (e) {}
+
+      if (!sentRemotely) {
+        sendLocalNotification(summary.title, summary.message);
+      }
+      showToast('오늘 할 일을 폰 알림으로 발송했습니다.');
+    }
+
+    function switchTab(tab) {
+      ['todo', 'cheer', 'subjects'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(() => {
+          checkAndSyncPush();
+        }).catch(() => {});
+      });
+    }
+
+    renderWeekStrip();
+    renderTodos();
+    renderSubjects();
+    updateHeaderStats();
+    updatePermBadge();
+    loadFromServer();
+    checkAndSyncPush();
+  </script>
+</body>
+</html>
+

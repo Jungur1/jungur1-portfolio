@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>원준혁 (Jun Hyuk Won) — Quantum Hardware · FPGA · AI-Native Builder</title>
+  <meta name="description" content="고려대학교 전기전자공학 트랙 원준혁의 포트폴리오. 초전도 큐비트 전자기 설계(HFSS), Verilog/FPGA 하드웨어, AI-Native 프로덕션 웹 및 자동화 앱." />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">원준혁 · Jun Hyuk Won</span>
+        <span class="brand-handle">@Jungur1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#featured" class="hide-sm">Featured</a>
+        <a href="#prototypes" class="hide-sm">Prototypes</a>
+        <a href="#stack" class="hide-sm">Stack</a>
+        <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">KOREA UNIV. EE TRACK · QUANTUM HARDWARE &amp; AI-NATIVE BUILDER</div>
+        <h1 class="hero-title">하드웨어의 물리적 원리부터 AI 프로덕션 웹까지, 직접 설계하고 끝까지 배포합니다.</h1>
+        <p class="hero-sub">
+          고려대학교 자유전공학부(전기전자공학 트랙) 2학년에 재학 중입니다.
+          초전도 큐비트 전자기 시뮬레이션(Ansys HFSS)과 Verilog/FPGA 디지털 회로 구현부터,
+          AI 코딩 에이전트와 협업해 실제 사용자가 쓰는 웹 포털·데스크톱 학습 앱·자동화 파이프라인을 만들고 운영합니다.
+        </p>
+
+        <div class="cta-row">
+          <a href="./demos/study-ledger/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">120m Study Ledger 바로 체험 ↗</a>
+          <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">HFSS 큐비트 보고서 PDF ↗</a>
+          <a href="https://duet-handover.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Duet 포털 Live ↗</a>
+          <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@Jungur1) ↗</a>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <div class="metric-value">08</div>
+            <div class="metric-label">실제 구축·운영 프로젝트 (Web · AI · Qubit · FPGA)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">−39.6 kHz</div>
+            <div class="metric-label">CSDTC 5포트 BBQ ZZ (논문 모드 오차 0.15% 이내)</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">Dual-AI</div>
+            <div class="metric-label">Claude Code · Gemini 듀얼 엔진 학습 앱 운용</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">Prod RBAC</div>
+            <div class="metric-label">Vercel · Firebase Custom Auth 실서비스 배포</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: FEATURED SYSTEMS -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">01</span>
+            <span class="section-title">Featured Systems</span>
+          </div>
+          <p class="section-desc">기획·물리 해석·보안 설계부터 실제 배포와 검증까지 완결한 핵심 작업 4선</p>
+        </div>
+
+        <div class="case-list">
+          <!-- CASE 01: DUET -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">CASE 01</span>
+                <span class="badge badge-live">LIVE PROD</span>
+                <span class="badge">Web · RBAC</span>
+              </div>
+              <h2 class="case-title">Duet — 학생회 인수인계 프로덕션 포털</h2>
+              <p class="case-summary">
+                고려대 자유전공학부 D반 제18대 학생회 인수인계 문서·회의록·드라이브 링크를
+                권한별로 안전하게 관리하고 차기 집행부에 넘기기 위해 만든 실운영 웹 포털입니다.
+              </p>
+              <ul class="case-bullets">
+                <li>AI 코딩 에이전트와 협업해 기획, UI, 서버리스 인증, Firestore RBAC 권한 규칙(<code>firestore.rules</code>)까지 단독 완수</li>
+                <li>Firebase Custom Token 기반 역할 분리 및 공개·내부 자료 접근 통제 설계</li>
+                <li>배포 전 보안 검증(<code>verify:security</code>)과 E2E 테스트(<code>test:e2e</code>) 파이프라인 구축 후 Vercel 프로덕션 운영</li>
+              </ul>
+              <div class="stack-row">
+                <span class="stack-chip">Vercel</span>
+                <span class="stack-chip">Firebase Auth</span>
+                <span class="stack-chip">Firestore RBAC</span>
+                <span class="stack-chip">JavaScript</span>
+                <span class="stack-chip">E2E &amp; Security Checks</span>
+              </div>
+              <div class="case-links">
+                <a href="https://duet-handover.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn">Live Portal ↗</a>
+                <span class="link-btn link-btn-muted">Repo Private (학생회 내부 데이터 보호)</span>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-caption">
+                <span>SYSTEM ARCHITECTURE</span>
+                <span>RBAC · VERIFIED PROD</span>
+              </div>
+              <div class="diagram-box">
+                <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Duet Portal Architecture">
+                  <rect x="12" y="18" width="128" height="58" fill="#F7F6F2" stroke="#161614" stroke-width="1.2"/>
+                  <text x="76" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#161614">Vercel Prod UI</text>
+                  <text x="76" y="60" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#54534D">인수인계 문서·링크 뷰</text>
+
+                  <rect x="172" y="18" width="128" height="58" fill="#F7F6F2" stroke="#161614" stroke-width="1.2"/>
+                  <text x="236" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#161614">Custom Auth</text>
+                  <text x="236" y="60" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#54534D">역할별 토큰 발급·검증</text>
+
+                  <rect x="332" y="18" width="116" height="58" fill="#E6F2EB" stroke="#1B5E3A" stroke-width="1.2"/>
+                  <text x="390" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1B5E3A">Firestore RBAC</text>
+                  <text x="390" y="60" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#1B5E3A">drive_links 권한 규칙</text>
+
+                  <line x1="140" y1="47" x2="172" y2="47" stroke="#161614" stroke-width="1.2"/>
+                  <polygon points="172,47 166,43 166,51" fill="#161614"/>
+                  <line x1="300" y1="47" x2="332" y2="47" stroke="#161614" stroke-width="1.2"/>
+                  <polygon points="332,47 326,43 326,51" fill="#161614"/>
+
+                  <rect x="12" y="114" width="436" height="86" fill="#F9E9E6" stroke="#C83E2B" stroke-width="1.1" stroke-dasharray="4 3"/>
+                  <text x="26" y="136" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#C83E2B">AUTOMATED RELEASE GATE (PRE-DEPLOY)</text>
+                  <rect x="26" y="148" width="124" height="38" fill="#FFFFFF" stroke="#DDDAD0"/>
+                  <text x="88" y="171" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#161614">verify:security</text>
+                  <rect x="168" y="148" width="124" height="38" fill="#FFFFFF" stroke="#DDDAD0"/>
+                  <text x="230" y="171" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#161614">verify:local</text>
+                  <rect x="310" y="148" width="124" height="38" fill="#FFFFFF" stroke="#DDDAD0"/>
+                  <text x="372" y="171" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#161614">test:e2e → PR</text>
+                </svg>
+              </div>
+              <div class="kv-grid">
+                <div class="kv-cell">
+                  <div class="kv-k">OWNERSHIP</div>
+                  <div class="kv-v">Solo End-to-End</div>
+                </div>
+                <div class="kv-cell">
+                  <div class="kv-k">DEPLOYMENT</div>
+                  <div class="kv-v">PR Preview → Prod</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: STUDY HUB -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">CASE 02</span>
+                <span class="badge badge-live">PUBLIC REPO</span>
+                <span class="badge">AI-Native Desktop App</span>
+              </div>
+              <h2 class="case-title">Study Hub (공부 허브) — 듀얼 엔진 AI 학습 앱</h2>
+              <p class="case-summary">
+                팀원 이태규(<code>leetae9yu</code>)의 고려대 LMS 자동화 도구 <code>KUrowser</code>와 연동해
+                강의 자료 동기화부터 시험대비 노트 자동 생성까지 한 화면에서 처리하는 로컬 데스크톱 앱입니다.
+              </p>
+              <ul class="case-bullets">
+                <li><code>KUrowser</code> 다운로드·캐시를 읽어 중복 파일 제외(<code>sync_state.json</code>) 및 과목 폴더 자동 동기화</li>
+                <li><strong>Claude Code (<code>claude -p</code>) + Gemini API 듀얼 엔진</strong>: PDF 그림·수식까지 판독해 핵심정리·예상문제·한장요약 3종 자동 생성</li>
+                <li>예상문제 풀이 시 <strong>Python 검산 도구</strong>를 허용해 수식·계산 환각을 줄이고, 로컬 토큰 인증으로 안전한 대시보드 제어</li>
+              </ul>
+              <div class="stack-row">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">Claude Code CLI</span>
+                <span class="stack-chip">Gemini API</span>
+                <span class="stack-chip">KUrowser Sync</span>
+                <span class="stack-chip">WebView UI</span>
+              </div>
+              <div class="case-links">
+                <a href="https://github.com/Jungur1/study-hub" target="_blank" rel="noopener noreferrer" class="link-btn">GitHub Repo ↗</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-caption">
+                <span>AI-NATIVE PIPELINE</span>
+                <span>CLAUDE CODE + GEMINI + PYTHON</span>
+              </div>
+              <div class="diagram-box">
+                <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Study Hub Pipeline">
+                  <rect x="12" y="20" width="122" height="62" fill="#F7F6F2" stroke="#161614" stroke-width="1.2"/>
+                  <text x="73" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#161614">KUrowser LMS</text>
+                  <text x="73" y="64" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#54534D">자료·미제출 캐시 연동</text>
+
+                  <rect x="166" y="20" width="128" height="62" fill="#F9E9E6" stroke="#C83E2B" stroke-width="1.2"/>
+                  <text x="230" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#C83E2B">Dual AI Engine</text>
+                  <text x="230" y="64" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#161614">Claude -p / Gemini</text>
+
+                  <rect x="326" y="20" width="122" height="62" fill="#E6F2EB" stroke="#1B5E3A" stroke-width="1.2"/>
+                  <text x="387" y="45" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1B5E3A">3-Tier Notes</text>
+                  <text x="387" y="64" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" fill="#1B5E3A">핵심·예상·한장요약</text>
+
+                  <line x1="134" y1="51" x2="166" y2="51" stroke="#161614" stroke-width="1.2"/>
+                  <polygon points="166,51 160,47 160,55" fill="#161614"/>
+                  <line x1="294" y1="51" x2="326" y2="51" stroke="#161614" stroke-width="1.2"/>
+                  <polygon points="326,51 320,47 320,55" fill="#161614"/>
+
+                  <rect x="12" y="116" width="436" height="84" fill="#F7F6F2" stroke="#DDDAD0" stroke-width="1.2"/>
+                  <text x="26" y="138" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#161614">EVOLUTION &amp; VERIFICATION LOOP</text>
+                  <text x="26" y="160" font-family="Pretendard, sans-serif" font-size="11.5" fill="#54534D">• 기존 exam_prep · lecture_ai · 강의자동화를 단일 데스크톱 앱으로 통합</text>
+                  <text x="26" y="182" font-family="Pretendard, sans-serif" font-size="11.5" fill="#54534D">• 계산 문제는 Claude가 Python을 실행해 검산 후 마크다운에 기록</text>
+                </svg>
+              </div>
+              <div class="kv-grid">
+                <div class="kv-cell">
+                  <div class="kv-k">SYNERGY</div>
+                  <div class="kv-v">Built on KUrowser</div>
+                </div>
+                <div class="kv-cell">
+                  <div class="kv-k">VERIFICATION</div>
+                  <div class="kv-v">Python Auto-Check</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 03: HFSS QUBIT -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">CASE 03</span>
+                <span class="badge">Quantum Hardware</span>
+                <span class="badge">Ansys HFSS · Python</span>
+              </div>
+              <h2 class="case-title">CSDTC 초전도 큐비트 커플러 전자기 재현·개선</h2>
+              <p class="case-summary">
+                학내 양자컴퓨팅 학회 <code>QUICK</code> 프로젝트로 Li et al.(arXiv:2503.03053)의
+                정전용량 션트 이중 트랜스몬 커플러(CSDTC)를 재현하고, 전파 해석에서 드러난 크로스토크 열화 원인을 규명·개선했습니다.
+              </p>
+              <ul class="case-bullets">
+                <li>정적 정전용량만 맞춘 레이아웃이 전파 해석에서 <code>ZZ</code>가 3.5배(<code>−104 kHz</code>) 악화되는 현상을 5포트 Y 파라미터 분석으로 규명(음수 <code>C12</code> 접지 귀환 결합)</li>
+                <li>40 µm CPW 홈 + 70 µm 에어브리지 3개 + 250 µm TSV 제작 가능 개선안과 9변수 재조정 도출</li>
+                <li><strong>5포트 BBQ −39.6 kHz / EPR −38.7 kHz</strong>(0.9 kHz 이내 일치), dressed 모드 논문 대비 <strong>0.15% 이내</strong>, ±5% 스윕 <code>|ZZ| ≤ 50 kHz</code> <strong>100%</strong>, 자계·귀환 전류 <strong>−17.1 dB</strong> 감소</li>
+              </ul>
+              <div class="stack-row">
+                <span class="stack-chip">Ansys HFSS (BBQ / EPR)</span>
+                <span class="stack-chip">Q3D</span>
+                <span class="stack-chip">Python (SciPy / NumPy)</span>
+                <span class="stack-chip">Superconducting Qubits</span>
+              </div>
+              <div class="case-links">
+                <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="link-btn">재현·개선 보고서 PDF ↗</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-caption">
+                <span>ELECTROMAGNETIC SIMULATION RESULTS</span>
+                <span>CLICK TO ZOOM</span>
+              </div>
+              <img src="./assets/images/hfss_cpw_layout.png" alt="CSDTC CPW + Airbridge + TSV Layout" class="visual-img" data-zoom />
+              <div class="visual-grid-2">
+                <img src="./assets/images/hfss_tolerance_map.png" alt="ZZ Tolerance Map across ±5% sweep" class="visual-img" data-zoom />
+                <img src="./assets/images/hfss_field_comparison.png" alt="Magnetic field and return current comparison (-17.1 dB)" class="visual-img" data-zoom />
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 04: FPGA / VERILOG -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">CASE 04</span>
+                <span class="badge">Digital Hardware</span>
+                <span class="badge">Verilog · FPGA</span>
+              </div>
+              <h2 class="case-title">4비트 Simple Computer &amp; FPGA 보드 구현</h2>
+              <p class="case-summary">
+                디지털시스템실험(KECE)에서 Verilog HDL로 순차 논리·FSM·4비트 컴퓨터 아키텍처를 설계하고,
+                테스트벤치 파형 검증을 거쳐 실제 FPGA 보드의 주변장치까지 구동했습니다.
+              </p>
+              <ul class="case-bullets">
+                <li>제어부(Control Unit), 데이터경로(Datapath), 레지스터 파일, 메모리 모듈을 계층적 Verilog 모듈로 설계</li>
+                <li>Vivado 시뮬레이션 테스트벤치로 명령어 사이클·상태 전이 타이밍 검증</li>
+                <li>키패드 입력, 7-세그먼트 디스플레이, 캐릭터 LCD 제어 회로를 합성해 실제 FPGA 보드에서 동작 확인</li>
+              </ul>
+              <div class="stack-row">
+                <span class="stack-chip">Verilog HDL</span>
+                <span class="stack-chip">Xilinx Vivado</span>
+                <span class="stack-chip">FPGA Board</span>
+                <span class="stack-chip">FSM &amp; Datapath</span>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-caption">
+                <span>HARDWARE BOARD VERIFICATION</span>
+                <span>CLICK TO ZOOM</span>
+              </div>
+              <img src="./assets/images/fpga_board.jpg" alt="FPGA Board Verification Photo" class="visual-img" data-zoom />
+              <div class="kv-grid">
+                <div class="kv-cell">
+                  <div class="kv-k">ARCHITECTURE</div>
+                  <div class="kv-v">4-bit CPU + FSM</div>
+                </div>
+                <div class="kv-cell">
+                  <div class="kv-k">PERIPHERALS</div>
+                  <div class="kv-v">Keypad · 7-Seg · LCD</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: RAPID AI & WEB PROTOTYPES -->
+    <section id="prototypes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">02</span>
+            <span class="section-title">Rapid AI &amp; Web Prototypes</span>
+          </div>
+          <p class="section-desc">일상과 학업의 불편함을 AI·웹으로 빠르게 만들어 직접 써온 실전 프로토타입</p>
+        </div>
+
+        <div class="proto-grid">
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">05</span>
+                <span class="badge badge-live">LIVE DEMO</span>
+                <span class="badge">PWA</span>
+              </div>
+              <h3 class="proto-title">120m Study Ledger (기말 학습 원장 PWA)</h3>
+              <p class="proto-desc">
+                하루 120분 몰입 블록을 기록하는 Swiss Editorial 스타일 오프라인 지원 PWA.
+                외부 프레임워크 없이 순수 HTML/CSS/JS와 Service Worker로 가볍게 설계했습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Vanilla JS</span>
+                <span class="stack-chip">Service Worker</span>
+                <span class="stack-chip">PWA</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <a href="./demos/study-ledger/" target="_blank" rel="noopener noreferrer" class="link-btn">바로 체험하기 ↗</a>
+              <a href="https://github.com/Jungur1/study-ledger-pwa" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">06</span>
+                <span class="badge badge-live">LIVE PROD</span>
+                <span class="badge">Next.js 16</span>
+              </div>
+              <h3 class="proto-title">AI-Native Hackathon Starter Kit</h3>
+              <p class="proto-desc">
+                로그인 없이 10초 안에 써볼 수 있는 원클릭 샘플, Vercel Analytics, 앱 내 피드백 수집 파이프라인을
+                기본 탑재한 당일 Build–Publish–Validate용 스타터 킷입니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Next.js 16</span>
+                <span class="stack-chip">TypeScript</span>
+                <span class="stack-chip">Tailwind</span>
+                <span class="stack-chip">Vercel Analytics</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <a href="https://ku-hashed-hackathon-2026.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn">Live Starter ↗</a>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">07</span>
+                <span class="badge">AI Pipelines</span>
+                <span class="badge">Gemini API</span>
+              </div>
+              <h3 class="proto-title">학업 AI 자동화 파이프라인 3종</h3>
+              <p class="proto-desc">
+                PDF/PPTX 강의자료로 모의시험·치팅시트를 생성하는 <code>exam_prep</code>,
+                Gemini Files API로 녹화강의를 STT·요약하는 <code>lecture_ai</code>,
+                강의계획서를 파싱해 과목 폴더를 자동 분류하는 <code>강의자동화</code>를 구축한 뒤 <code>Study Hub</code>로 발전시켰습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">Gemini Files API</span>
+                <span class="stack-chip">pypdf / python-pptx</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <a href="https://github.com/Jungur1/study-hub" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-muted">통합 후속작 Study Hub ↗</a>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">08</span>
+                <span class="badge badge-live">PUBLIC REPO</span>
+                <span class="badge">Serverless</span>
+              </div>
+              <h3 class="proto-title">카카오톡 매일 아침 날씨 브리핑 봇</h3>
+              <p class="proto-desc">
+                GitHub Actions 클라우드 스케줄러로 매일 07:30(KST) 기온·강수확률·미세먼지·옷차림 팁을
+                카카오톡으로 자동 전송하는 무서버 알림 자동화 봇입니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">GitHub Actions</span>
+                <span class="stack-chip">Kakao REST API</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <a href="https://github.com/Jungur1/kakao-weather-bot" target="_blank" rel="noopener noreferrer" class="link-btn">GitHub Repo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TECHNICAL STACK -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">03</span>
+            <span class="section-title">Core Stack &amp; Background</span>
+          </div>
+          <p class="section-desc">고려대학교 자유전공학부(전기전자공학 트랙) · 양자 학회 QUICK · 제18대 학생회장(Duet)</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Hardware &amp; Physics</h3>
+            <p>Verilog HDL, Xilinx Vivado / FPGA, Ansys HFSS (Eigenmode · 5-Port BBQ · EPR), Q3D, Python (NumPy, SciPy, Qiskit)</p>
+          </div>
+          <div class="stack-card">
+            <h3>Web &amp; Production</h3>
+            <p>TypeScript, Next.js (App Router), Vanilla PWA, Tailwind CSS, Firebase (Custom Auth · Firestore RBAC), Vercel, GitHub Actions</p>
+          </div>
+          <div class="stack-card">
+            <h3>AI-Native Workflow</h3>
+            <p>Claude Code, Antigravity, Gemini / OpenAI / Anthropic APIs, Multimodal PDF &amp; Audio Pipelines, Automated E2E &amp; Security Gates</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 원준혁 (Jun Hyuk Won) · Korea University EE Track</div>
+      <div class="footer-links">
+        <a href="mailto:won050203@korea.ac.kr">won050203@korea.ac.kr</a>
+        <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://duet-handover.vercel.app" target="_blank" rel="noopener noreferrer">Duet</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="Expanded visual preview" />
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('[data-zoom]').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
