@@ -39,16 +39,16 @@
         </p>
 
         <div class="cta-row">
-          <a href="./demos/study-ledger/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">120m Study Ledger 바로 체험 ↗</a>
+          <a href="./demos/fpga-aim-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">FPGA 3D 에임 트레이너 바로 플레이 ↗</a>
+          <a href="./demos/study-ledger/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">120m Study Ledger 체험 ↗</a>
           <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">HFSS 큐비트 보고서 PDF ↗</a>
-          <a href="https://duet-handover.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Duet 포털 Live ↗</a>
           <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@Jungur1) ↗</a>
         </div>
 
         <div class="metrics-strip">
           <div class="metric-item">
-            <div class="metric-value">08</div>
-            <div class="metric-label">실제 구축·운영 프로젝트 (Web · AI · Qubit · FPGA)</div>
+            <div class="metric-value">60 fps</div>
+            <div class="metric-label">프레임버퍼 없는 FPGA 3D 레이캐스팅 (384K px 일치)</div>
           </div>
           <div class="metric-item">
             <div class="metric-value">−39.6 kHz</div>
@@ -78,11 +78,55 @@
         </div>
 
         <div class="case-list">
-          <!-- CASE 01: DUET -->
+          <!-- CASE 01: FPGA 3D AIM TRAINER -->
           <article class="case-card">
             <div>
               <div class="case-meta">
                 <span class="case-num">CASE 01</span>
+                <span class="badge badge-live">LIVE PLAYABLE SIM</span>
+                <span class="badge">Verilog RTL · FPGA</span>
+              </div>
+              <h2 class="case-title">FPGA 3D 에임 트레이너 — 프레임버퍼 없는 3D 레이캐스팅 RTL</h2>
+              <p class="case-summary">
+                Spartan-7(xc7s75) FPGA 실습 보드를 위해 Claude와 협업해 설계한 3D 조준 훈련 하드웨어입니다.
+                프레임버퍼 없이 매 프레임 800열의 벽 높이와 원형 표적 3개를 실시간 DDA 레이캐스팅으로 계산해 <strong>33.33 MHz, 60 fps</strong>로 TFT LCD에 출력합니다.
+              </p>
+              <ul class="case-bullets">
+                <li><strong>Yosys 7-series 합성 검증</strong>: LUT 6.2K · FF 2.0K · DSP48E1 28개 · RAMB36 1개 · <strong>래치 0개</strong> (4개 게임 모드 + Text LCD·7-Seg·LED·피에조·스텝모터·UART 통합)</li>
+                <li><strong>비트 단위 검증</strong>: Yosys CXXRTL ↔ Python 기준 모델 ↔ 브라우저 JS 시뮬레이터 간 <strong>384,000픽셀 불일치 0개</strong>, <code>aim_top</code> 1억 사이클(172프레임) 자동 플레이 봇 3/3 명중·UART 체크섬 통과</li>
+                <li>4비트 Simple Computer·주변장치(키패드·7-Seg·LCD) FPGA 실습에서 발전시킨 기말 프로젝트로, 보드 없이도 아래 데모에서 즉시 플레이 가능</li>
+              </ul>
+              <div class="stack-row">
+                <span class="stack-chip">Verilog HDL</span>
+                <span class="stack-chip">Spartan-7 / Vivado</span>
+                <span class="stack-chip">Yosys CXXRTL</span>
+                <span class="stack-chip">Python Golden Model</span>
+                <span class="stack-chip">Web Simulator</span>
+              </div>
+              <div class="case-links">
+                <a href="./demos/fpga-aim-trainer/" target="_blank" rel="noopener noreferrer" class="link-btn">브라우저에서 바로 플레이 ↗</a>
+                <a href="https://github.com/Jungur1/fpga-3d-aim-trainer" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-muted">GitHub Repo ↗</a>
+              </div>
+            </div>
+
+            <div class="visual-panel">
+              <div class="visual-caption">
+                <span>RTL SIMULATION &amp; FPGA HARDWARE</span>
+                <span>CLICK TO ZOOM</span>
+              </div>
+              <img src="./assets/images/fpga_aim_play.png" alt="FPGA 3D Aim Trainer RTL Simulation Gameplay" class="visual-img" data-zoom />
+              <div class="visual-grid-2">
+                <img src="./assets/images/fpga_aim_title.png" alt="FPGA 3D Aim Trainer Title Screen" class="visual-img" data-zoom />
+                <img src="./assets/images/fpga_board.jpg" alt="Spartan-7 FPGA Board Verification" class="visual-img" data-zoom />
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 02: DUET -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">CASE 02</span>
                 <span class="badge badge-live">LIVE PROD</span>
                 <span class="badge">Web · RBAC</span>
               </div>
@@ -156,11 +200,11 @@
             </div>
           </article>
 
-          <!-- CASE 02: STUDY HUB -->
+          <!-- CASE 03: STUDY HUB -->
           <article class="case-card">
             <div>
               <div class="case-meta">
-                <span class="case-num">CASE 02</span>
+                <span class="case-num">CASE 03</span>
                 <span class="badge badge-live">PUBLIC REPO</span>
                 <span class="badge">AI-Native Desktop App</span>
               </div>
@@ -229,11 +273,11 @@
             </div>
           </article>
 
-          <!-- CASE 03: HFSS QUBIT -->
+          <!-- CASE 04: HFSS QUBIT -->
           <article class="case-card">
             <div>
               <div class="case-meta">
-                <span class="case-num">CASE 03</span>
+                <span class="case-num">CASE 04</span>
                 <span class="badge">Quantum Hardware</span>
                 <span class="badge">Ansys HFSS · Python</span>
               </div>
@@ -267,51 +311,6 @@
               <div class="visual-grid-2">
                 <img src="./assets/images/hfss_tolerance_map.png" alt="ZZ Tolerance Map across ±5% sweep" class="visual-img" data-zoom />
                 <img src="./assets/images/hfss_field_comparison.png" alt="Magnetic field and return current comparison (-17.1 dB)" class="visual-img" data-zoom />
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE 04: FPGA / VERILOG -->
-          <article class="case-card">
-            <div>
-              <div class="case-meta">
-                <span class="case-num">CASE 04</span>
-                <span class="badge">Digital Hardware</span>
-                <span class="badge">Verilog · FPGA</span>
-              </div>
-              <h2 class="case-title">4비트 Simple Computer &amp; FPGA 보드 구현</h2>
-              <p class="case-summary">
-                디지털시스템실험(KECE)에서 Verilog HDL로 순차 논리·FSM·4비트 컴퓨터 아키텍처를 설계하고,
-                테스트벤치 파형 검증을 거쳐 실제 FPGA 보드의 주변장치까지 구동했습니다.
-              </p>
-              <ul class="case-bullets">
-                <li>제어부(Control Unit), 데이터경로(Datapath), 레지스터 파일, 메모리 모듈을 계층적 Verilog 모듈로 설계</li>
-                <li>Vivado 시뮬레이션 테스트벤치로 명령어 사이클·상태 전이 타이밍 검증</li>
-                <li>키패드 입력, 7-세그먼트 디스플레이, 캐릭터 LCD 제어 회로를 합성해 실제 FPGA 보드에서 동작 확인</li>
-              </ul>
-              <div class="stack-row">
-                <span class="stack-chip">Verilog HDL</span>
-                <span class="stack-chip">Xilinx Vivado</span>
-                <span class="stack-chip">FPGA Board</span>
-                <span class="stack-chip">FSM &amp; Datapath</span>
-              </div>
-            </div>
-
-            <div class="visual-panel">
-              <div class="visual-caption">
-                <span>HARDWARE BOARD VERIFICATION</span>
-                <span>CLICK TO ZOOM</span>
-              </div>
-              <img src="./assets/images/fpga_board.jpg" alt="FPGA Board Verification Photo" class="visual-img" data-zoom />
-              <div class="kv-grid">
-                <div class="kv-cell">
-                  <div class="kv-k">ARCHITECTURE</div>
-                  <div class="kv-v">4-bit CPU + FSM</div>
-                </div>
-                <div class="kv-cell">
-                  <div class="kv-k">PERIPHERALS</div>
-                  <div class="kv-v">Keypad · 7-Seg · LCD</div>
-                </div>
               </div>
             </div>
           </article>
