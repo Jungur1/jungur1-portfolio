@@ -41,7 +41,7 @@
         <div class="cta-row">
           <a href="./demos/fpga-aim-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">FPGA 3D 에임 트레이너 바로 플레이 ↗</a>
           <a href="./demos/study-ledger/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">120m Study Ledger 체험 ↗</a>
-          <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">HFSS 큐비트 보고서 PDF ↗</a>
+          <a href="./assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">HFSS 4Q 교차검증 보고서 PDF ↗</a>
           <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@Jungur1) ↗</a>
         </div>
 
@@ -51,8 +51,8 @@
             <div class="metric-label">프레임버퍼 없는 FPGA 3D 레이캐스팅 (384K px 일치)</div>
           </div>
           <div class="metric-item">
-            <div class="metric-value">−39.6 kHz</div>
-            <div class="metric-label">CSDTC 5포트 BBQ ZZ (논문 모드 오차 0.15% 이내)</div>
+            <div class="metric-value">1,395× / 99.7%</div>
+            <div class="metric-label">CSDTC 2Q ON/OFF · 4Q 링 CZ 충실도 (HFSS 교차검증)</div>
           </div>
           <div class="metric-item">
             <div class="metric-value">Dual-AI</div>
@@ -278,36 +278,42 @@
             <div>
               <div class="case-meta">
                 <span class="case-num">CASE 04</span>
+                <span class="badge badge-live">PUBLIC REPO</span>
                 <span class="badge">Quantum Hardware</span>
                 <span class="badge">Ansys HFSS · Python</span>
               </div>
-              <h2 class="case-title">CSDTC 초전도 큐비트 커플러 전자기 재현·개선</h2>
+              <h2 class="case-title">CSDTC 초전도 큐비트 커플러 전자기 재현·4Q 링 교차검증</h2>
               <p class="case-summary">
-                학내 양자컴퓨팅 학회 <code>QUICK</code> 프로젝트로 Li et al.(arXiv:2503.03053)의
-                정전용량 션트 이중 트랜스몬 커플러(CSDTC)를 재현하고, 전파 해석에서 드러난 크로스토크 열화 원인을 규명·개선했습니다.
+                학내 양자컴퓨팅 학회 <code>QUICK</code>에서 Li et al.(arXiv:2503.03053)의 정전용량 션트 이중 트랜스몬 커플러(CSDTC)
+                2Q 셀을 전파 해석으로 재현·개선하고, 팀 4큐비트 링 기준안(<code>HFSS_4th</code>)에 대한 독립 12모드 양자화·EM 접지 교차검증까지 완결했습니다.
               </p>
               <ul class="case-bullets">
-                <li>정적 정전용량만 맞춘 레이아웃이 전파 해석에서 <code>ZZ</code>가 3.5배(<code>−104 kHz</code>) 악화되는 현상을 5포트 Y 파라미터 분석으로 규명(음수 <code>C12</code> 접지 귀환 결합)</li>
-                <li>40 µm CPW 홈 + 70 µm 에어브리지 3개 + 250 µm TSV 제작 가능 개선안과 9변수 재조정 도출</li>
-                <li><strong>5포트 BBQ −39.6 kHz / EPR −38.7 kHz</strong>(0.9 kHz 이내 일치), dressed 모드 논문 대비 <strong>0.15% 이내</strong>, ±5% 스윕 <code>|ZZ| ≤ 50 kHz</code> <strong>100%</strong>, 자계·귀환 전류 <strong>−17.1 dB</strong> 감소</li>
+                <li><strong>2Q 접지 귀환 규명·개선</strong>: 열린 홈의 유도성 접지 귀환 결합(음수 <code>C12</code>)에 따른 <code>ZZ</code> 3.5배 악화(<code>−104 kHz</code>)를 5포트 Y 파라미터로 규명하고, 40 µm CPW 홈·70 µm 에어브리지 3개·250 µm TSV 개선안(<code>cpw_retuned</code>)으로 <strong>BBQ −39.6 kHz / EPR −38.7 kHz</strong>, 자계·귀환 전류 <strong>−17.1 dB</strong> 감소, ±5% 공정 편차 <code>|ZZ| ≤ 50 kHz</code> <strong>100%</strong> 달성</li>
+                <li><strong>2Q 플럭스·CZ 동역학</strong>: <code>cpw_retuned</code> 5포트 BBQ에서 <code>Φ=0 (−39.6 kHz)</code> 대 <code>Φ=0.5 (−55.25 MHz)</code> <strong>ON/OFF 1,395배</strong>(오픈 슬롯 기준 462배의 3.0배), 시간 영역 <strong>CZ 충실도 99.66% (172.4 ns)</strong> 검증</li>
+                <li><strong>4Q 전체 링 12모드 양자화 감사</strong>: 비연결 오차 없는 12모드 가법 드레스드 RSPT2를 구현해 기존 4차 섭동의 <code>|α|</code> 약 30 MHz 과소추정·Q2–Q3 <code>ZZ</code> 과대추정(<code>57.83 → 51.25 kHz</code>)과 대각 <code>Q2–Q4 01–12</code> 근접 충돌을 포착하고 <code>Lc = 4.0–6.2 nH</code> 파레토 전선 도출</li>
+                <li><strong>4Q 링 EM 접지 실측(HFSS 6종 + Q3D 1종)</strong>: <strong>8개 평면 에어브리지 + 중앙 TSV</strong>(<code>ring_5p65_ab_tsv</code>) 병행으로 이웃 4변 대기 <code>|ZZ| = 18.43–35.05 kHz</code>, 대각 <code>Q2–Q4 −0.248 kHz</code>(<strong>208배 억제</strong>), 스펙테이터 시프트 <code>≤ 0.091 kHz</code>, 4변 <strong>CZ 99.45–99.71% (119–297 ns)</strong> 동시 달성</li>
               </ul>
               <div class="stack-row">
                 <span class="stack-chip">Ansys HFSS (BBQ / EPR)</span>
                 <span class="stack-chip">Q3D</span>
+                <span class="stack-chip">12-Mode RSPT2</span>
                 <span class="stack-chip">Python (SciPy / NumPy)</span>
                 <span class="stack-chip">Superconducting Qubits</span>
               </div>
               <div class="case-links">
-                <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="link-btn">재현·개선 보고서 PDF ↗</a>
+                <a href="./assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="link-btn">4Q 교차검증 보고서 PDF ↗</a>
+                <a href="./assets/docs/CSDTC_HFSS_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-muted">2Q 재현·개선 보고서 PDF ↗</a>
+                <a href="https://github.com/Jungur1/csdtc-qubit-coupler-analysis" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-muted">GitHub Repo (Ansys-free) ↗</a>
               </div>
             </div>
 
             <div class="visual-panel">
               <div class="visual-caption">
-                <span>ELECTROMAGNETIC SIMULATION RESULTS</span>
+                <span>ELECTROMAGNETIC SIMULATION &amp; 4Q AUDIT</span>
                 <span>CLICK TO ZOOM</span>
               </div>
-              <img src="./assets/images/hfss_cpw_layout.png" alt="CSDTC CPW + Airbridge + TSV Layout" class="visual-img" data-zoom />
+              <img src="./assets/images/hfss_4q_ring_grounding.png" alt="4Q Ring HFSS Grounding Study (8 Airbridges + Central TSV)" class="visual-img" data-zoom />
+              <img src="./assets/images/hfss_2q_flux_cz.png" alt="2Q CSDTC Flux Dependence and 1395x ON/OFF Ratio" class="visual-img" data-zoom />
               <div class="visual-grid-2">
                 <img src="./assets/images/hfss_tolerance_map.png" alt="ZZ Tolerance Map across ±5% sweep" class="visual-img" data-zoom />
                 <img src="./assets/images/hfss_field_comparison.png" alt="Magnetic field and return current comparison (-17.1 dB)" class="visual-img" data-zoom />

@@ -13,7 +13,8 @@ Static Swiss Editorial portfolio site hosted on GitHub Pages, featuring playable
 | **Main Portfolio** | `index.html`, `styles.css` | [Open Site](https://jungur1.github.io/jungur1-portfolio/) |
 | **FPGA 3D Aim Trainer (Bit-Exact Sim)** | `demos/fpga-aim-trainer/` | [Play in Browser](https://jungur1.github.io/jungur1-portfolio/demos/fpga-aim-trainer/) |
 | **120m Study Ledger (Offline PWA)** | `demos/study-ledger/` | [Launch PWA Demo](https://jungur1.github.io/jungur1-portfolio/demos/study-ledger/) |
-| **CSDTC Superconducting Qubit HFSS Report** | `assets/docs/CSDTC_HFSS_Report_2026.pdf` | [View PDF](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_HFSS_Report_2026.pdf) |
+| **CSDTC 4Q Ring EM Cross-Verification Report** | `assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf` | [View PDF](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_4Q_CrossVerification_Report_2026.pdf) |
+| **CSDTC 2Q Superconducting Qubit HFSS Report** | `assets/docs/CSDTC_HFSS_Report_2026.pdf` | [View PDF](https://jungur1.github.io/jungur1-portfolio/assets/docs/CSDTC_HFSS_Report_2026.pdf) |
 
 ## Repository Structure
 
