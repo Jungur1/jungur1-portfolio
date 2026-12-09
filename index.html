@@ -21,6 +21,7 @@
       <nav class="nav-links">
         <a href="#featured" class="hide-sm">Featured</a>
         <a href="#prototypes" class="hide-sm">Prototypes</a>
+        <a href="#leadership" class="hide-sm">Leadership</a>
         <a href="#stack" class="hide-sm">Stack</a>
         <a href="https://github.com/Jungur1" target="_blank" rel="noopener noreferrer" class="nav-cta">GitHub ↗</a>
       </nav>
@@ -36,6 +37,10 @@
           고려대학교 자유전공학부(전기전자공학 트랙) 2학년에 재학 중입니다.
           초전도 큐비트 전자기 시뮬레이션(Ansys HFSS)과 Verilog/FPGA 디지털 회로 구현부터,
           AI 코딩 에이전트와 협업해 실제 사용자가 쓰는 웹 포털·데스크톱 학습 앱·자동화 파이프라인을 만들고 운영합니다.
+        </p>
+        <p class="hero-sub">
+          관심사는 <strong>양자정보기술을 활용한 최적화와 그 구현</strong>, 그리고 큐비트 칩 레이아웃부터 FPGA 제어까지 잇는
+          양자 시스템 엔지니어링입니다. 지금은 Qiskit · Qiskit Metal을 공부하며 다음 단계를 준비하고 있습니다.
         </p>
 
         <div class="cta-row">
@@ -217,6 +222,7 @@
                 <li><code>KUrowser</code> 다운로드·캐시를 읽어 중복 파일 제외(<code>sync_state.json</code>) 및 과목 폴더 자동 동기화</li>
                 <li><strong>Claude Code (<code>claude -p</code>) + Gemini API 듀얼 엔진</strong>: PDF 그림·수식까지 판독해 핵심정리·예상문제·한장요약 3종 자동 생성</li>
                 <li>예상문제 풀이 시 <strong>Python 검산 도구</strong>를 허용해 수식·계산 환각을 줄이고, 로컬 토큰 인증으로 안전한 대시보드 제어</li>
+                <li>후속작 <strong>Study Hub v3</strong>(개발 중): 학기 단위 로컬 퍼스트 워크스페이스, LLM 없이 계산하는 결정론적 평점·위험도 엔진, 외부 CDN 0건 오프라인 모바일 PWA</li>
               </ul>
               <div class="stack-row">
                 <span class="stack-chip">Python</span>
@@ -369,6 +375,7 @@
               </div>
               <h3 class="proto-title">AI-Native Hackathon Starter Kit</h3>
               <p class="proto-desc">
+                <strong>KU × HASHED AI Native Hackathon 1기</strong>(2026.12.09) 2인 팀 출전을 위해 미리 만든 스타터 킷.
                 로그인 없이 10초 안에 써볼 수 있는 원클릭 샘플, Vercel Analytics, 앱 내 피드백 수집 파이프라인을
                 기본 탑재한 당일 Build–Publish–Validate용 스타터 킷입니다.
               </p>
@@ -430,16 +437,97 @@
               <a href="https://github.com/Jungur1/kakao-weather-bot" target="_blank" rel="noopener noreferrer" class="link-btn">GitHub Repo ↗</a>
             </div>
           </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">09</span>
+                <span class="badge">OPEN BETA MVP</span>
+                <span class="badge">FastAPI</span>
+              </div>
+              <h3 class="proto-title">검산노트 (VerifyLab) — 자동 검산 이공계 예상시험지</h3>
+              <p class="proto-desc">
+                강의 PDF로 Gemini가 예상문제를 출제하면, 서버의 격리된 Python/SymPy 샌드박스(AST 화이트리스트 · <code>assert</code> 필수 · 3.5초 제한)가
+                모든 계산 문항을 직접 실행해 검산하고, 틀린 문항은 오류 로그로 자동 재교정합니다. 업로드 파일은 텍스트만 뽑고 즉시 파기합니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">FastAPI</span>
+                <span class="stack-chip">SymPy Sandbox</span>
+                <span class="stack-chip">Gemini Flash</span>
+                <span class="stack-chip">Railway</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Repo</span>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">10</span>
+                <span class="badge">ANDROID</span>
+                <span class="badge">Home Widget</span>
+              </div>
+              <h3 class="proto-title">AI Quota Widget — AI 사용량 배터리 위젯</h3>
+              <p class="proto-desc">
+                Claude와 Antigravity의 남은 사용량과 리셋 시간을 휴대폰 홈 화면에 배터리처럼 보여 주는 안드로이드 위젯.
+                PC 브리지가 값을 비공개 Gist로 올리고, 세션은 Android Keystore 암호화 저장소에만 보관합니다. 2×1부터 4×4까지 크기를 지원합니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Kotlin</span>
+                <span class="stack-chip">App Widget</span>
+                <span class="stack-chip">PowerShell Bridge</span>
+                <span class="stack-chip">GitHub Gist</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Repo</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 03: TECHNICAL STACK -->
-    <section id="stack" class="section">
+    <!-- SECTION 03: LEADERSHIP & ACTIVITIES -->
+    <section id="leadership" class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-index">03</span>
+            <span class="section-title">Leadership &amp; Activities</span>
+          </div>
+          <p class="section-desc">기술 밖에서도 사람을 모으고, 제도를 고치고, 끝까지 넘겨주는 일을 해 왔습니다</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Duet · 제18대 학생회장</h3>
+            <p>자유전공학부 D반 학생회장 (2025.12 – 2026). 교류반 행사·응원전·간식행사 등 한 해 사업 운영, 학생회칙 개정, 다음 학생회를 위한 인수인계 웹 포털 직접 제작, 연세대 상경 9반과의 연합MT 준비위원.</p>
+          </div>
+          <div class="stack-card">
+            <h3>심화전공특별위원회 · 위원장</h3>
+            <p>자유전공학부 학생이 제1전공 심화전공을 이수하기 어려운 문제를 다룬 학부운영위원회 산하 특위 (2026.08 – 11). 26개 학과 심화전공 통계 분석, 타 대학 사례 조사, 수요 설문을 거쳐 최종 결과보고서 제출.</p>
+          </div>
+          <div class="stack-card">
+            <h3>QUICK · 고려대 양자컴퓨팅 학회</h3>
+            <p>2026년부터 세미나 참여. 팀 프로젝트로 트랜스몬·커플러 구조를 Ansys HFSS/Q3D로 시뮬레이션하고, 위의 CSDTC 재현·교차검증 보고서를 학회 리뷰를 거쳐 다듬었습니다.</p>
+          </div>
+          <div class="stack-card">
+            <h3>집행위원회 감사위원 · 자음 홍보대사</h3>
+            <p>2026 하반기 학부 집행위원회 재정 운용·예결산 감사(의견서·국별 질의·감사 보고서). 자유전공학부 홍보대사 '자음'으로 신입생 대상 콘텐츠 기획.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: TECHNICAL STACK -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-index">04</span>
             <span class="section-title">Core Stack &amp; Background</span>
           </div>
           <p class="section-desc">고려대학교 자유전공학부(전기전자공학 트랙) · 양자 학회 QUICK · 제18대 학생회장(Duet)</p>
@@ -448,11 +536,11 @@
         <div class="stack-grid">
           <div class="stack-card">
             <h3>Hardware &amp; Physics</h3>
-            <p>Verilog HDL, Xilinx Vivado / FPGA, Ansys HFSS (Eigenmode · 5-Port BBQ · EPR), Q3D, Python (NumPy, SciPy, Qiskit)</p>
+            <p>Verilog HDL, Xilinx Vivado / FPGA, Ansys HFSS (Eigenmode · 5-Port BBQ · EPR), Q3D, Python (NumPy, SciPy, Qiskit) · 학습 중: Qiskit Metal, QICK</p>
           </div>
           <div class="stack-card">
             <h3>Web &amp; Production</h3>
-            <p>TypeScript, Next.js (App Router), Vanilla PWA, Tailwind CSS, Firebase (Custom Auth · Firestore RBAC), Vercel, GitHub Actions</p>
+            <p>TypeScript, Next.js (App Router), FastAPI, Android (Kotlin) Widget, Vanilla PWA, Tailwind CSS, Firebase (Custom Auth · Firestore RBAC), Vercel, GitHub Actions</p>
           </div>
           <div class="stack-card">
             <h3>AI-Native Workflow</h3>
