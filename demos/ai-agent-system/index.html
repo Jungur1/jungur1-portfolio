@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal AI Agent System — Block Diagram · Jun Hyuk Won</title>
+  <meta name="description" content="여러 기기와 AI 에이전트를 하나의 지식 볼트와 비동기 요청 큐로 연결한 개인 AI 에이전트 시스템의 블록 다이어그램." />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --paper-subtle: #EFECE4;
+      --surface: #FFFFFF;
+      --ink: #161614;
+      --ink-secondary: #54534D;
+      --ink-muted: #828078;
+      --rule: #DDDAD0;
+      --accent: #C83E2B;
+      --accent-soft: #F9E9E6;
+      --emerald: #1B5E3A;
+      --emerald-soft: #E6F2EB;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+    body { line-height: 1.65; font-size: 15px; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { display: flex; align-items: baseline; gap: 10px; }
+    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-handle { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+    .back-link { font-family: var(--font-mono); font-size: 12px; color: var(--ink-secondary); }
+    .back-link:hover { color: var(--accent); }
+
+    .hero { padding: 48px 0 32px; border-bottom: 1px solid var(--ink); }
+    .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(26px, 4vw, 38px); line-height: 1.25; letter-spacing: -0.03em; font-weight: 750; max-width: 820px; margin-bottom: 16px; }
+    .hero-sub { font-size: 16px; color: var(--ink-secondary); max-width: 760px; }
+    .hero-sub + .hero-sub { margin-top: 10px; }
+
+    .section { padding: 40px 0 8px; }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
+    .section-index { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+    .section-title { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+    .section-desc { color: var(--ink-secondary); font-size: 14px; margin-bottom: 22px; max-width: 760px; }
+
+    /* Diagram */
+    .diagram { border: 1px solid var(--ink); background: var(--surface); padding: 26px 22px 22px; margin-bottom: 14px; }
+    .layer-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 600; margin: 4px 0 10px; }
+    .layer-label:not(:first-child) { margin-top: 26px; }
+    .grid { display: grid; gap: 12px; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .block { border: 1px solid var(--rule); background: var(--paper); padding: 14px 16px; }
+    .block h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .block h3 .en { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--ink-muted); margin-left: 6px; letter-spacing: 0.02em; }
+    .block p { font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
+    .block .tag { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; padding: 1px 7px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink-secondary); margin-top: 9px; margin-right: 5px; }
+    .block-accent { border-color: var(--accent); background: var(--accent-soft); }
+    .block-emerald { border-color: var(--emerald); background: var(--emerald-soft); }
+    .block-ink { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .block-ink p { color: #C9C7BE; }
+    .block-ink h3 .en { color: #9B998F; }
+    .block-ink .tag { background: transparent; border-color: #4A4A44; color: #C9C7BE; }
+    .connector { display: flex; align-items: center; gap: 12px; margin: 14px 0 2px; color: var(--ink-muted); font-family: var(--font-mono); font-size: 11px; }
+    .connector::before, .connector::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
+    .diagram-note { font-size: 13px; color: var(--ink-muted); margin-bottom: 8px; }
+
+    /* Flows */
+    .flow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .flow { border: 1px solid var(--rule); background: var(--surface); padding: 16px 18px; }
+    .flow h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .flow ol { list-style: none; counter-reset: step; }
+    .flow li { counter-increment: step; font-size: 13.5px; color: var(--ink-secondary); padding-left: 26px; position: relative; margin-bottom: 5px; line-height: 1.55; }
+    .flow li::before { content: counter(step); position: absolute; left: 0; top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent); width: 17px; height: 17px; line-height: 17px; text-align: center; border-radius: 50%; }
+
+    /* Principles */
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 40px; }
+    .principle { border-top: 2px solid var(--ink); padding-top: 12px; }
+    .principle h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+    .principle p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.6; }
+
+    footer { border-top: 1px solid var(--rule); padding: 22px 0 34px; font-size: 13px; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a:hover { color: var(--accent); }
+
+    @media (max-width: 820px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .flow-grid, .principles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .diagram { padding: 18px 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand">
+        <span class="brand-name">원준혁 · Jun Hyuk Won</span>
+        <span class="brand-handle">@Jungur1</span>
+      </a>
+      <a href="../../" class="back-link">← Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">PERSONAL AI AGENT SYSTEM · BLOCK DIAGRAM</div>
+        <h1 class="hero-title">기기 네 대와 AI 에이전트 여럿을, 하나의 지식 볼트와 요청 큐로 묶은 개인 AI 시스템</h1>
+        <p class="hero-sub">
+          하나의 거대한 에이전트 대신, 역할이 나뉜 여러 AI 에이전트를 직접 설계·운영하고 있습니다.
+          모든 에이전트는 같은 지식 볼트(LLM 위키)를 정본으로 읽고, 서로에게 일을 맡길 때는
+          비동기 요청 큐에 파일 단위 작업 지시를 남깁니다. 사람은 오케스트레이터 한 곳과만 대화하면 됩니다.
+        </p>
+        <p class="hero-sub">
+          Instead of one giant agent, I run a small fleet of role-specialized AI agents.
+          They share one knowledge vault as the source of truth and hand work to each other
+          through an asynchronous, file-based request queue — so I only talk to the orchestrator.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <span class="section-title">System Diagram</span>
+        </div>
+        <p class="section-desc">위에서 아래로: 사람과 기기, 공유 허브, 에이전트 계층, 실행 엔진. 모든 연결은 허브를 거치므로 어떤 에이전트가 꺼져 있어도 작업이 유실되지 않습니다.</p>
+
+        <div class="diagram">
+          <div class="layer-label">LAYER 0 — HUMAN &amp; DEVICES</div>
+          <div class="grid grid-4">
+            <div class="block">
+              <h3>핸드폰<span class="en">PHONE</span></h3>
+              <p>주 대화 채널. 메신저와 앱으로 에이전트들을 부르고, 브리핑과 알림을 받습니다.</p>
+              <span class="tag">Chat</span><span class="tag">Alerts</span>
+            </div>
+            <div class="block">
+              <h3>데스크탑<span class="en">DESKTOP · ALWAYS-ON</span></h3>
+              <p>상시 가동 노드. 코딩 엔진과 요청 큐 감시자(watcher)가 여기서 돕니다.</p>
+              <span class="tag">Watcher · 2 min</span><span class="tag">Local execution</span>
+            </div>
+            <div class="block">
+              <h3>노트북<span class="en">LAPTOP</span></h3>
+              <p>이동용 작업 기기. 데스크탑과 같은 감시자 구성을 공유해 어디서든 이어서 작업합니다.</p>
+              <span class="tag">Watcher · 2 min</span><span class="tag">Mobile work</span>
+            </div>
+            <div class="block">
+              <h3>클라우드 VM<span class="en">CLOUD VM</span></h3>
+              <p>24시간 켜져 있는 서버. 메신저 봇 브리지와 사용량 수집 같은 상시 서비스를 맡습니다.</p>
+              <span class="tag">Bot bridge</span><span class="tag">Collectors</span>
+            </div>
+          </div>
+
+          <div class="connector">모든 기기·에이전트가 읽고 쓰는 공유 허브</div>
+
+          <div class="layer-label">LAYER 1 — SHARED HUB</div>
+          <div class="grid grid-2">
+            <div class="block block-ink">
+              <h3>지식 볼트<span class="en">KNOWLEDGE VAULT · LLM WIKI</span></h3>
+              <p>상태·결정·기록의 정본(single source of truth). 원본 자료는 원본 그대로 보관하고, 분석과 결론은 주제별 노트에 환류됩니다. 에이전트마다 기억이 달라도 판단 근거는 하나로 모입니다.</p>
+              <span class="tag">Source of truth</span><span class="tag">Markdown wiki</span><span class="tag">Versioned rules</span>
+            </div>
+            <div class="block block-ink">
+              <h3>요청 큐<span class="en">REQUEST QUEUE</span></h3>
+              <p>에이전트 간 비동기 작업 지시 채널. 작업 하나가 파일 하나이고, 상태(대기 → 처리중 → 완료)가 파일에 남습니다. 받는 쪽이 자기 주기로 확인해 실행하고, 결과는 알림 파일로 회신합니다.</p>
+              <span class="tag">Async handoff</span><span class="tag">File-per-task</span><span class="tag">Status tracking</span>
+            </div>
+          </div>
+
+          <div class="connector">허브를 읽고, 허브에 결과를 남기는 에이전트 계층</div>
+
+          <div class="layer-label">LAYER 2 — AGENTS</div>
+          <div class="grid grid-4">
+            <div class="block block-accent">
+              <h3>오케스트레이터<span class="en">ORCHESTRATOR</span></h3>
+              <p>접수·분류·검수 담당. 긴 조사와 볼트 편집을 직접 하고, 나머지는 적임 에이전트에게 라우팅합니다. 아침 브리핑과 주간 정리도 이쪽 몫입니다.</p>
+              <span class="tag">Queue check · 5 min</span><span class="tag">Briefing</span>
+            </div>
+            <div class="block">
+              <h3>SNS 에이전트<span class="en">SOCIAL AGENT</span></h3>
+              <p>콘텐츠 기획·스크립트·성과 분석 담당. 트렌드 스카우트 역할을 맡은 보조 계정과 짝을 이뤄 운영합니다.</p>
+              <span class="tag">Queue check · 15 min</span><span class="tag">Content</span>
+            </div>
+            <div class="block">
+              <h3>캘린더·생활 에이전트<span class="en">LIFE AGENT</span></h3>
+              <p>일정 등록·변경의 소유자. 실시간 루틴과 공고 수집처럼 주기 확인이 필요한 일을 맡습니다.</p>
+              <span class="tag">Queue check · hourly</span><span class="tag">Calendar</span>
+            </div>
+            <div class="block">
+              <h3>메신저 봇<span class="en">MESSENGER BOT</span></h3>
+              <p>그룹 채팅에서 부르면 답하는 봇. 웹 검색과 볼트 조회가 가능하되, 개인 정보는 권한 규칙으로 분리합니다.</p>
+              <span class="tag">On-call</span><span class="tag">Privacy-gated</span>
+            </div>
+          </div>
+
+          <div class="connector">실행은 여유 있는 엔진에 맡기는 실행 계층</div>
+
+          <div class="layer-label">LAYER 3 — EXECUTION ENGINES</div>
+          <div class="grid grid-3">
+            <div class="block block-emerald">
+              <h3>코딩 엔진<span class="en">CODING AGENTS</span></h3>
+              <p>Claude Code · Antigravity · Codex. 로컬 실행과 커밋이 필요한 일을 맡고, 요청 큐 감시자가 새 작업을 자동으로 집어 실행합니다.</p>
+              <span class="tag">Headless runs</span><span class="tag">Daily cap</span>
+            </div>
+            <div class="block block-emerald">
+              <h3>리서치·작성 엔진<span class="en">RESEARCH &amp; WRITING</span></h3>
+              <p>중간 규모 조사와 초안 작성 전용. 별도 크레딧 풀을 소진하는 방향으로 라우팅해 메인 풀을 아낍니다.</p>
+              <span class="tag">Drafts</span><span class="tag">Summaries</span>
+            </div>
+            <div class="block block-emerald">
+              <h3>서버리스 커넥터<span class="en">SERVERLESS MCP</span></h3>
+              <p>Cloudflare Workers 위에 올린 커스텀 MCP 서버. 대화형 에이전트들이 볼트를 안전하게 읽고 쓰게 하는 통로입니다.</p>
+              <span class="tag">MCP</span><span class="tag">Scoped tools</span>
+            </div>
+          </div>
+        </div>
+        <p class="diagram-note">확인 주기는 에이전트마다 다릅니다. 감시자 2분, 오케스트레이터 5분, SNS 15분, 생활 에이전트 1시간 — 자주 확인할수록 반응은 빠르지만 실행 한도를 빨리 쓰기 때문에, 역할의 긴급도에 맞춰 나눴습니다.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <span class="section-title">How Work Flows</span>
+        </div>
+        <p class="section-desc">대표 흐름 네 가지. 공통점은 사람이 중간 단계를 챙기지 않아도, 큐와 볼트에 상태가 남아 다음 에이전트가 이어받는다는 것입니다.</p>
+
+        <div class="flow-grid">
+          <div class="flow">
+            <h3>코딩 맡기기</h3>
+            <ol>
+              <li>오케스트레이터에게 작업을 말하면, 코딩 엔진 앞으로 요청 파일이 큐에 올라갑니다.</li>
+              <li>데스크탑 감시자가 2분 안에 새 요청을 집어 헤드리스로 실행합니다.</li>
+              <li>결과와 변경 사항이 알림 파일로 돌아오고, 오케스트레이터가 검수해 보고합니다.</li>
+            </ol>
+          </div>
+          <div class="flow">
+            <h3>메신저에서 부르기</h3>
+            <ol>
+              <li>그룹 채팅에서 봇을 부르면 가벼운 질문은 즉시, 무거운 작업은 분리해 처리합니다.</li>
+              <li>2분을 넘길 작업은 요청 큐로 자동 위임되고, 채팅에는 짧은 안내만 남습니다.</li>
+              <li>개인 정보는 그룹 채팅에 직접 내보내지 않는 권한 규칙이 항상 적용됩니다.</li>
+            </ol>
+          </div>
+          <div class="flow">
+            <h3>콘텐츠 운영</h3>
+            <ol>
+              <li>트렌드 스카우트가 소재를 모으고, SNS 에이전트가 스크립트와 캡션을 만듭니다.</li>
+              <li>게시 기록은 볼트에 쌓여 다음 소재 선정과 성과 분석의 근거가 됩니다.</li>
+              <li>발송처럼 되돌리기 어려운 행동은 사람 확인을 거칩니다.</li>
+            </ol>
+          </div>
+          <div class="flow">
+            <h3>하루의 리듬</h3>
+            <ol>
+              <li>밤사이 에이전트들이 조사·정리한 결과가 큐에 쌓입니다.</li>
+              <li>아침 브리핑은 세 줄 요약 먼저, 상세와 확인 사항은 답장 이후에 이어집니다.</li>
+              <li>저녁에는 하루 기록이 볼트 데일리 노트로 정리되고, 주 1회 전체 점검이 돕니다.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <span class="section-title">Design Principles</span>
+        </div>
+        <p class="section-desc">이 구조를 유지하는 규칙들입니다.</p>
+
+        <div class="principles">
+          <div class="principle">
+            <h3>정본은 하나</h3>
+            <p>규칙과 상태는 볼트의 정본 문서에만 둡니다. 규칙이 바뀌면 정본의 버전 태그가 오르고, 각 에이전트는 다음 확인 때 바뀐 부분만 읽습니다. 에이전트별 메모리 복사본을 만들지 않는 것이 핵심입니다.</p>
+          </div>
+          <div class="principle">
+            <h3>자동 실행, 단 게이트는 명확히</h3>
+            <p>큐에 올라온 작업은 묻지 않고 실행하는 것이 기본값입니다. 다만 결제·삭제·본인 명의 발송처럼 되돌리기 어려운 행동은 반드시 사람 확인을 거칩니다.</p>
+          </div>
+          <div class="principle">
+            <h3>한도까지 설계 대상</h3>
+            <p>에이전트마다 요금제와 실행 한도가 다릅니다. 확인 주기, 작업 라우팅, 모델 선택을 한도 구조에 맞춰 조정하고, 사용량은 위젯으로 한눈에 봅니다.</p>
+          </div>
+          <div class="principle">
+            <h3>실패는 조용히 사라지지 않게</h3>
+            <p>작업이 막히면 상태가 큐에 남고 알림이 옵니다. 주기 작업이 한도에 걸려 멈추는 경우까지 감지해, 스스로 재개하고 기록을 남기도록 했습니다.</p>
+          </div>
+          <div class="principle">
+            <h3>권한은 역할 단위로</h3>
+            <p>게스트, 그룹 채팅, 에이전트마다 볼 수 있는 도구와 정보 범위를 분리합니다. 민감한 노트는 파일명 단계에서부터 구분되어 목록만 봐도 걸러집니다.</p>
+          </div>
+          <div class="principle">
+            <h3>기록이 다음 판단을 만든다</h3>
+            <p>모든 작업은 볼트에 한 줄 기록으로 남습니다. 그래서 어떤 에이전트가 이어받아도 맥락을 다시 묻지 않고, 같은 결정을 두 번 내리지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%;">
+      <span>Personal AI Agent System — 설계·운영: 원준혁 (Jun Hyuk Won)</span>
+      <a href="../../">← 포트폴리오로 돌아가기</a>
+    </div>
+  </footer>
+</body>
+</html>
