@@ -511,6 +511,152 @@
               <a href="./demos/ai-agent-system/" target="_blank" rel="noopener noreferrer" class="link-btn">구조도 보기 ↗</a>
             </div>
           </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">12</span>
+                <span class="badge">PACKAGE READY</span>
+                <span class="badge">Hybrid · Battery-Aware</span>
+              </div>
+              <h3 class="proto-title">노트북 작업 관리 앱 — 하이브리드 실행 모델</h3>
+              <p class="proto-desc">
+                절전과 배터리가 중요한 노트북에서는 상시 백그라운드 감시를 돌리지 않는 설계입니다.
+                실행 시작은 사용자가 직접 하고, 관리 앱이 열려 있는 동안만 요청 동기화와 결과 업로드를 자동 처리하며,
+                앱을 닫으면 완전히 종료됩니다. 수정·테스트·패키지 배포까지 마쳤고, 노트북 실설치 검증이 남아 있습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">On-Demand Sync</span>
+                <span class="stack-chip">No Background Service</span>
+                <span class="stack-chip">Async Request Queue</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Package · 실측 전</span>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">13</span>
+                <span class="badge badge-live">LIVE</span>
+                <span class="badge">MCP · Serverless</span>
+              </div>
+              <h3 class="proto-title">Drive MCP 서버 — 위험한 도구는 만들지 않는 설계</h3>
+              <p class="proto-desc">
+                Cloudflare Worker 위에서 동작하는 Google Drive MCP 서버입니다. 읽기 5개·쓰기 7개 도구로
+                본문 읽기, 기존 파일 수정, 생성·업로드까지 지원하되 삭제·공유·이동·이름변경 도구는 아예 만들지 않았습니다.
+                메타데이터 가드, 부모 폴더 ID 필수, 크기 상한, 본문·토큰을 남기지 않는 감사 로그로 안전장치를 겹쳤고
+                단위 테스트 11개를 전부 통과했습니다. PDF 본문 읽기는 아직 지원하지 않는 한계도 명시해 두었습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Cloudflare Workers</span>
+                <span class="stack-chip">MCP Streamable HTTP</span>
+                <span class="stack-chip">Google Drive API</span>
+                <span class="stack-chip">Allowlist Guards</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Repo · 실사용 중</span>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">14</span>
+                <span class="badge badge-live">LIVE OPS</span>
+                <span class="badge">Desktop Agent Queues</span>
+              </div>
+              <h3 class="proto-title">데스크탑 AI 작업 큐와 현황 대시보드</h3>
+              <p class="proto-desc">
+                상시 가동 데스크탑을 실행 노드로 전환하고, 코딩 에이전트마다 Q1–Q3 병렬 큐를 분리해
+                같은 파일을 건드리는 작업은 순차로, 독립 작업은 병렬로 처리합니다. 숨김 실행, 작업별 시작·종료 시각과
+                소요 시간 기록, 지식 볼트·대기 요청·최근 노트를 한 화면에서 확인하는 현황 대시보드까지 운영 중입니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Parallel Queues</span>
+                <span class="stack-chip">Work-Time Tracking</span>
+                <span class="stack-chip">Ops Dashboard</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <a href="./demos/ai-agent-system/" target="_blank" rel="noopener noreferrer" class="link-btn">시스템 구조도 ↗</a>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">15</span>
+                <span class="badge">LOCAL LLM</span>
+                <span class="badge">MoE · llama.cpp</span>
+              </div>
+              <h3 class="proto-title">로컬 LLM 도구 레이어 — 오프라인 분류·초안 엔진</h3>
+              <p class="proto-desc">
+                데스크탑 GPU에서 Qwen3-Coder-30B-A3B MoE를 llama.cpp로 구동해 평균 24.8 tok/s, VRAM 약 6.3GB로
+                단순 반복·분류·초안 작업을 로컬에서 처리합니다. 지식 볼트 접근 도구 7종은 삭제 도구를 빼고
+                민감 노트와 비밀값을 차단했으며, 격리 테스트 24개를 전부 통과했습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Qwen3-Coder MoE</span>
+                <span class="stack-chip">llama.cpp</span>
+                <span class="stack-chip">Sandboxed Tools</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Ops</span>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">16</span>
+                <span class="badge">VOICE AGENT</span>
+                <span class="badge">Gemini Live</span>
+              </div>
+              <h3 class="proto-title">디스코드 음성 에이전트 — 실시간 대화 실측</h3>
+              <p class="proto-desc">
+                Node.js 음성 봇을 Gemini Live API 기반으로 전환하고, 직접 들어보고 고른 음성과 말 속도를 적용해
+                실제 음성 대화가 되는 것까지 확인했습니다. 입퇴장과 버튼 UI 패널을 갖췄고,
+                도구 연결과 전원 청취는 확장 작업으로 진행 중입니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">discord.js</span>
+                <span class="stack-chip">Gemini Live API</span>
+                <span class="stack-chip">Realtime Voice</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Repo</span>
+            </div>
+          </article>
+
+          <article class="proto-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">17</span>
+                <span class="badge badge-live">LIVE OPS</span>
+                <span class="badge">Messenger Bridge</span>
+              </div>
+              <h3 class="proto-title">메신저 AI 브리지 — 레인 분리와 권한 게이트</h3>
+              <p class="proto-desc">
+                메신저에서 AI를 호출하는 브리지를 가벼운 요청과 무거운 요청의 레인으로 나누고,
+                응답 하드 컷과 진행 알림으로 무한 대기를 막았습니다. 게스트에게는 개인정보와 볼트 접근을 차단하고,
+                본인 1:1 대화에서는 호출어 없이 자동 실행되는 것까지 실측으로 확인했습니다.
+              </p>
+              <div class="stack-row">
+                <span class="stack-chip">Lane Separation</span>
+                <span class="stack-chip">Permission Gates</span>
+                <span class="stack-chip">Hard Timeouts</span>
+              </div>
+            </div>
+            <div class="case-links">
+              <span class="link-btn link-btn-muted">Private Ops</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
